@@ -1,0 +1,2462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shirshankit — The Courtyard Threshold, Sandook &amp; Era Dial (1968 ↔ 2026)</title>
+  <meta name="description" content="1968 ↔ 2026 Courtyard Threshold & Heirloom Sandook Portfolio: PharmaLedger, MiniDatadog, Interactive Sandook Tabletop, and Era Dial." />
+
+  <!-- Open Graph Social Preview Metadata -->
+  <meta property="og:title" content="Shirshankit — Software & AI/ML Engineer" />
+  <meta property="og:description" content="1968 ↔ 2026 Courtyard Threshold Portfolio: PharmaLedger, MiniDatadog, and interactive Era Dial." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://shirshankit.github.io/" />
+  <meta property="og:image" content="https://shirshankit.github.io/assets/og-preview.png" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Shirshankit — Software & AI/ML Engineer" />
+  <meta name="twitter:description" content="1968 ↔ 2026 Courtyard Threshold Portfolio: PharmaLedger, MiniDatadog, and interactive Era Dial." />
+  <meta name="twitter:image" content="https://shirshankit.github.io/assets/og-preview.png" />
+
+  <!-- Google Fonts: Cinzel, Cormorant Garamond, Caveat, Courier Prime, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Cinzel:wght@600;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cinzel: ['"Cinzel"', 'Georgia', 'serif'],
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            hand: ['"Caveat"', 'cursive'],
+            typewriter: ['"Courier Prime"', 'monospace'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* =========================================================
+       DYNAMIC ERA INTERPOLATION VARIABLES (--era: 0 [1968] -> 1 [2026])
+       + SANDOOK TEAK & LANTERN LIGHTING TOKENS
+       ========================================================= */
+    :root {
+      --era: 0;
+      --bg-primary: #F5ECDA;
+      --bg-surface: #EADBC1;
+      --bg-card: #FBF6EB;
+      --text-primary: #261910;
+      --text-secondary: #5B4736;
+      --border-color: #B99E74;
+      --accent-primary: #9E2A2B;
+      --accent-secondary: #24594B;
+      --accent-brass: #B88635;
+      --jaali-opacity: 0.22;
+      --grid-opacity: 0;
+      --shadow-card: 0 12px 28px rgba(45, 25, 10, 0.14);
+      --px: 0px;
+      --py: 0px;
+
+      /* Sandook Teak Tabletop & Lantern Tokens */
+      --table-base: #7B5030;
+      --table-mid: #633E22;
+      --table-dark: #482B16;
+      --lantern-opacity: 0;
+      --margin-note-color: rgba(248, 224, 178, 0.36);
+      --margin-note-glow: none;
+    }
+
+    body.lantern-mode {
+      --table-base: #2B1A0E;
+      --table-mid: #1F1209;
+      --table-dark: #130A05;
+      --lantern-opacity: 1;
+      --margin-note-color: rgba(242, 193, 94, 0.18);
+      --margin-note-glow: 0 0 12px rgba(242, 193, 94, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.14s linear, color 0.14s linear;
+    }
+
+    body.era-modern-font {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    /* Subtle Paper & Dust Grain */
+    .grain-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      opacity: 0.038;
+      background-image: radial-gradient(#000 0.75px, transparent 0.75px);
+      background-size: 14px 14px;
+    }
+
+    /* Diagonal Carved Window-Grille (Jaali) Sunlight Shadows (1968) */
+    #jaali-shadow-layer {
+      position: fixed;
+      inset: -40px;
+      pointer-events: none;
+      z-index: 2;
+      opacity: var(--jaali-opacity);
+      transform: translate3d(var(--px), var(--py), 0);
+      background:
+        linear-gradient(124deg, rgba(255, 232, 175, 0.55) 0%, rgba(255, 218, 145, 0.15) 45%, transparent 72%),
+        repeating-linear-gradient(
+          124deg,
+          transparent 0px,
+          transparent 44px,
+          rgba(54, 32, 14, 0.16) 44px,
+          rgba(54, 32, 14, 0.16) 58px
+        ),
+        repeating-linear-gradient(
+          34deg,
+          transparent 0px,
+          transparent 44px,
+          rgba(54, 32, 14, 0.12) 44px,
+          rgba(54, 32, 14, 0.12) 58px
+        );
+    }
+
+    /* Moonlight Architectural Blueprint Grid (2026) */
+    #modern-grid-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+      opacity: var(--grid-opacity);
+      background-image:
+        linear-gradient(to right, rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(56, 189, 248, 0.12) 1px, transparent 1px),
+        radial-gradient(circle at 75% 18%, rgba(56, 189, 248, 0.16) 0%, transparent 52%);
+      background-size: 36px 36px, 36px 36px, 100% 100%;
+    }
+
+    /* Brass Lantern Spotlight Overlay (Tracks Cursor / Touch in Lantern Mode) */
+    #lantern-spotlight {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 35;
+      opacity: var(--lantern-opacity);
+      transition: opacity 0.55s ease;
+      background: radial-gradient(
+        circle 290px at var(--lx, 50%) var(--ly, 48%),
+        rgba(255, 198, 92, 0.14) 0%,
+        rgba(235, 152, 52, 0.08) 38%,
+        rgba(12, 6, 3, 0.60) 72%,
+        rgba(6, 3, 1, 0.86) 100%
+      );
+    }
+
+    /* =========================================================
+       ACT I: 3D SANDSTONE & CAST-IRON JAALI COURTYARD GATE
+       WITH HEIRLOOM BRASS PADLOCK & RIVETS
+       ========================================================= */
+    #courtyard-gate-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      perspective: 1800px;
+      display: flex;
+      overflow: hidden;
+      background: #140D08;
+      transition: opacity 0.85s ease 0.75s, visibility 0.85s ease 0.75s;
+    }
+
+    #courtyard-gate-overlay.gate-opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .sandstone-pillar {
+      width: 28px;
+      height: 100%;
+      flex-shrink: 0;
+      background:
+        repeating-linear-gradient(0deg, rgba(65, 36, 16, 0.25) 0px, rgba(65, 36, 16, 0.25) 2px, transparent 2px, transparent 48px),
+        linear-gradient(90deg, #8B5E3C 0%, #C6986B 50%, #734A2C 100%);
+      border-left: 2px solid #4A2E19;
+      border-right: 2px solid #4A2E19;
+      box-shadow: 0 0 28px rgba(0, 0, 0, 0.7);
+      z-index: 5;
+    }
+
+    .jaali-gate-leaf {
+      flex: 1;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1);
+      background-color: #1B1816;
+      background-image:
+        radial-gradient(circle at 50% 50%, transparent 12px, #27221E 13px, #14110F 17px, transparent 18px),
+        linear-gradient(45deg, rgba(184, 134, 53, 0.22) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(184, 134, 53, 0.22) 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, rgba(184, 134, 53, 0.22) 75%),
+        linear-gradient(-45deg, transparent 75%, rgba(184, 134, 53, 0.22) 75%);
+      background-size: 46px 46px;
+      border-top: 14px solid #2A231E;
+      border-bottom: 14px solid #2A231E;
+      box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.85);
+    }
+
+    .jaali-gate-left { transform-origin: left center; border-right: 3px solid #B88635; }
+    .jaali-gate-right { transform-origin: right center; border-left: 3px solid #B88635; }
+
+    #courtyard-gate-overlay.gate-opened .jaali-gate-left { transform: rotateY(-106deg); }
+    #courtyard-gate-overlay.gate-opened .jaali-gate-right { transform: rotateY(106deg); }
+
+    .gate-sun-backglow {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(circle at 50% 42%, rgba(255, 224, 155, 0.34) 0%, rgba(212, 152, 72, 0.14) 48%, rgba(12, 8, 5, 0.82) 92%);
+    }
+
+    .brass-rivet {
+      width: 9px;
+      height: 9px;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 35% 35%, #F7DF9E, #9C7026 75%, #4A310A 100%);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+    }
+
+    .brass-plaque {
+      background: linear-gradient(135deg, #F3D68E 0%, #BD8C39 48%, #775117 100%);
+      border: 2px solid #432B08;
+      color: #1F1205;
+      box-shadow:
+        0 18px 46px rgba(0, 0, 0, 0.85),
+        inset 0 1px 1px rgba(255, 249, 224, 0.78);
+    }
+
+    .brass-btn {
+      background: linear-gradient(180deg, #F0D28B 0%, #BD8C39 58%, #8A5F1C 100%);
+      border: 1.5px solid #452C08;
+      color: #1E1105;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255, 249, 224, 0.7);
+      transition: transform 0.16s ease, filter 0.16s ease, box-shadow 0.16s ease;
+    }
+    .brass-btn:hover { filter: brightness(1.07); transform: translateY(-1px); }
+    .brass-btn:active { transform: translateY(1px); }
+
+    /* =========================================================
+       ERA-MORPHING CARDS & DUAL-CENTURY SPECIMENS
+       ========================================================= */
+    .era-card {
+      background-color: var(--bg-card);
+      border: 1.5px solid var(--border-color);
+      box-shadow: var(--shadow-card);
+      transition: background-color 0.12s linear, border-color 0.12s linear, box-shadow 0.12s linear;
+    }
+
+    .bahi-khata-surface {
+      background-color: #F7EFE0;
+      background-image:
+        linear-gradient(90deg, transparent 32px, rgba(168, 44, 38, 0.35) 32px, rgba(168, 44, 38, 0.35) 34px, transparent 34px),
+        repeating-linear-gradient(0deg, transparent 0px, transparent 24px, rgba(120, 86, 48, 0.16) 24px, rgba(120, 86, 48, 0.16) 25px);
+      color: #24170E;
+    }
+
+    .telegraph-tape {
+      background-color: #F3E5C4;
+      background-image: radial-gradient(#3D2B1A 2.2px, transparent 2.3px);
+      background-size: 16px 16px;
+      background-position: 0 50%;
+      border-top: 2px dashed #9E7E53;
+      border-bottom: 2px dashed #9E7E53;
+      color: #24170E;
+    }
+
+    .telegram-form-surface {
+      background-color: #F5E8CD;
+      border: 2px solid #9E2A2B;
+      color: #24170E;
+    }
+
+    /* =========================================================
+       BLENDED HEIRLOOM SANDOOK TEAK TABLETOP & ARTIFACTS (DEMO 3)
+       ========================================================= */
+    #sandook-workbench {
+      position: relative;
+      border: 3px solid #6E4B14;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.42), inset 0 0 60px rgba(0, 0, 0, 0.45);
+      background:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 200, 140, 0.035) 0px,
+          rgba(255, 200, 140, 0.035) 2px,
+          transparent 2px,
+          transparent 19px
+        ),
+        repeating-linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.14) 0px,
+          rgba(0, 0, 0, 0.14) 1px,
+          transparent 1px,
+          transparent 140px
+        ),
+        radial-gradient(circle at 50% 45%, var(--table-base) 0%, var(--table-mid) 68%, var(--table-dark) 100%);
+      transition: background 0.55s ease;
+      overflow: hidden;
+    }
+
+    .margin-note {
+      font-family: 'Caveat', cursive;
+      color: var(--margin-note-color);
+      text-shadow: var(--margin-note-glow);
+      user-select: none;
+      pointer-events: none;
+      transition: color 0.35s ease, text-shadow 0.35s ease;
+    }
+
+    body.lantern-mode .margin-note.lantern-lit {
+      color: rgba(252, 211, 118, 0.96);
+      text-shadow: 0 0 14px rgba(245, 178, 66, 0.72);
+    }
+
+    .sandook-artifact {
+      cursor: grab;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+      transition: box-shadow 0.22s ease, transform 0.22s ease;
+    }
+
+    .sandook-artifact:hover {
+      filter: drop-shadow(0 18px 26px rgba(0, 0, 0, 0.55));
+    }
+
+    .sandook-artifact.is-dragging {
+      cursor: grabbing;
+      z-index: 50 !important;
+      transform: scale(1.04) rotate(0deg) !important;
+      filter: drop-shadow(0 28px 36px rgba(0, 0, 0, 0.72));
+      transition: none;
+    }
+
+    .sandook-artifact.tidying {
+      transition: left 0.55s cubic-bezier(0.22, 1, 0.36, 1), top 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    @media (min-width: 1024px) {
+      #tabletop-stage {
+        position: relative;
+        height: 540px;
+        width: 100%;
+      }
+      .sandook-artifact {
+        position: absolute;
+        width: 280px;
+      }
+    }
+
+    @media (max-width: 1023px) {
+      #tabletop-stage {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(255px, 1fr));
+        gap: 1.15rem;
+        padding: 0.75rem 0.25rem;
+      }
+      .sandook-artifact {
+        position: relative;
+        width: 100%;
+        transform: none !important;
+      }
+    }
+
+    .cyanotype-card {
+      background:
+        linear-gradient(90deg, transparent 49.5%, rgba(255,255,255,0.22) 50%, rgba(0,0,0,0.28) 50.5%, transparent 51%),
+        linear-gradient(0deg, transparent 49.5%, rgba(255,255,255,0.18) 50%, rgba(0,0,0,0.25) 50.5%, transparent 51%),
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 16px),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.06) 0px, rgba(255,255,255,0.06) 1px, transparent 1px, transparent 16px),
+        linear-gradient(135deg, #173F5F 0%, #102B42 100%);
+      border: 2px solid #D9E6F2;
+      color: #F0F6FC;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.48);
+    }
+
+    .stripchart-card {
+      background:
+        repeating-linear-gradient(90deg, rgba(185, 72, 54, 0.14) 0px, rgba(185, 72, 54, 0.14) 1px, transparent 1px, transparent 14px),
+        repeating-linear-gradient(0deg, rgba(185, 72, 54, 0.12) 0px, rgba(185, 72, 54, 0.12) 1px, transparent 1px, transparent 14px),
+        #F5ECD8;
+      border: 1.5px solid #B8A37E;
+      color: #23170E;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .sepia-card {
+      background: linear-gradient(160deg, #F3E6CE 0%, #E2CFA9 100%);
+      border: 2px solid #A88E63;
+      color: #24170E;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.46);
+    }
+
+    .folio-card {
+      background: linear-gradient(145deg, #D5B887 0%, #B8945C 100%);
+      border: 2px solid #75582B;
+      color: #211509;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.48);
+    }
+
+    .diary-card {
+      background: linear-gradient(90deg, #27473B 0%, #27473B 14%, #F7EFE0 14.5%, #F7EFE0 100%);
+      border: 2px solid #1B332A;
+      color: #23170E;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.46);
+    }
+
+    .envelope-card {
+      background: linear-gradient(155deg, #F4E8D1 0%, #E4D1AE 100%);
+      border: 1.5px solid #B39A70;
+      color: #23170E;
+      box-shadow: 0 12px 24px rgba(0, 0, 0, 0.46);
+    }
+
+    .reading-backdrop {
+      background: rgba(10, 5, 2, 0.82);
+      backdrop-filter: blur(6px);
+    }
+
+    /* =========================================================
+       SIGNATURE FLOATING ROTARY BRASS ERA DIAL (1968 <-> 2026)
+       ========================================================= */
+    #era-dial-dock {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      z-index: 65;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    .chronometer-bezel {
+      width: 126px;
+      height: 126px;
+      border-radius: 9999px;
+      touch-action: none;
+      background: conic-gradient(
+        from 210deg,
+        #7C5519 0deg,
+        #F2D38B 45deg,
+        #9E7128 95deg,
+        #F6DF9E 155deg,
+        #6E4A14 220deg,
+        #E6C275 290deg,
+        #7C5519 360deg
+      );
+      padding: 8px;
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.62),
+        inset 0 2px 3px rgba(255, 250, 230, 0.75),
+        inset 0 -3px 6px rgba(35, 20, 4, 0.8);
+      border: 2px solid #3D2607;
+      position: relative;
+      cursor: grab;
+    }
+
+    .chronometer-bezel:active { cursor: grabbing; }
+
+    .chronometer-face {
+      width: 100%;
+      height: 100%;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 50% 45%, #24180F 0%, #120B07 100%);
+      border: 2px solid #B88635;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.9);
+    }
+
+    #dial-rotor {
+      position: absolute;
+      inset: 4px;
+      border-radius: 9999px;
+      pointer-events: none;
+    }
+
+    #galvo-needle {
+      transform-origin: 90px 76px;
+      transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+  </style>
+</head>
+<body>
+  <div class="grain-overlay"></div>
+  <div id="jaali-shadow-layer"></div>
+  <div id="modern-grid-layer"></div>
+  <div id="lantern-spotlight"></div>
+
+  <!-- Dust Motes Canvas -->
+  <canvas id="dust-canvas" class="fixed inset-0 pointer-events-none z-[3]"></canvas>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 left-6 z-[95] translate-y-20 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2.5 px-4 py-2.5 rounded-md font-mono text-xs font-medium bg-[#16100B] text-[#F5E7CA] border border-[#B88635] shadow-2xl">
+    <span class="w-2 h-2 rounded-full bg-[#F2D38B]"></span>
+    <span id="toast-msg">Copied</span>
+  </div>
+
+  <!-- =========================================================
+       ACT I: 3D SANDSTONE & CAST-IRON JAALI COURTYARD GATE
+       WITH HEIRLOOM BRASS PADLOCK & RIVETS
+       ========================================================= -->
+  <div id="courtyard-gate-overlay" aria-label="Courtyard Threshold Gate">
+    <div class="gate-sun-backglow"></div>
+    <div class="sandstone-pillar hidden sm:block"></div>
+    <div class="jaali-gate-leaf jaali-gate-left"></div>
+    <div class="jaali-gate-leaf jaali-gate-right"></div>
+    <div class="sandstone-pillar hidden sm:block"></div>
+
+    <div class="absolute inset-0 z-10 flex flex-col items-center justify-center p-4 pointer-events-none">
+      <div class="pointer-events-auto flex flex-col items-center text-center max-w-lg">
+        <!-- Heirloom Brass Padlock Trigger (Blended from Demo 3) -->
+        <button id="padlock-trigger" type="button" title="Click Brass Padlock to Unlatch Gate" class="group focus:outline-none mb-4 transition-transform duration-300 hover:scale-105">
+          <svg class="w-20 h-24 drop-shadow-2xl" viewBox="0 0 100 120" fill="none">
+            <path d="M32 48 V30 C32 18 68 18 68 30 V48" stroke="#D8B165" stroke-width="8" stroke-linecap="round"/>
+            <path d="M32 48 V30 C32 18 68 18 68 30 V48" stroke="#593C10" stroke-width="2" stroke-linecap="round"/>
+            <rect x="20" y="44" width="60" height="58" rx="8" fill="url(#padlockGrad)" stroke="#3D2607" stroke-width="2.5"/>
+            <rect x="26" y="50" width="48" height="46" rx="4" fill="none" stroke="#FFF2CC" stroke-width="1" opacity="0.5"/>
+            <circle cx="50" cy="69" r="6" fill="#1E1105"/>
+            <path d="M47 72 L45 86 H55 L53 72 Z" fill="#1E1105"/>
+            <defs>
+              <linearGradient id="padlockGrad" x1="20" y1="44" x2="80" y2="102" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#F5D993"/>
+                <stop offset="50%" stop-color="#BD8C39"/>
+                <stop offset="100%" stop-color="#6E4B14"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </button>
+
+        <div class="brass-plaque rounded-sm px-7 py-5 mb-6 relative">
+          <span class="brass-rivet absolute top-2 left-2"></span>
+          <span class="brass-rivet absolute top-2 right-2"></span>
+          <span class="brass-rivet absolute bottom-2 left-2"></span>
+          <span class="brass-rivet absolute bottom-2 right-2"></span>
+          <p class="font-mono text-[10px] tracking-[0.26em] uppercase font-bold opacity-80">STANDING BETWEEN TWO CENTURIES AT ONCE</p>
+          <h1 class="font-cinzel text-2xl sm:text-3xl font-extrabold tracking-widest mt-1">SHIRSHANKIT</h1>
+          <p class="font-mono text-xs sm:text-sm font-bold tracking-[0.18em] uppercase mt-1.5">COURTYARD THRESHOLD &amp; SANDOOK &bull; 1968 &harr; 2026</p>
+        </div>
+
+        <button id="step-threshold-btn" type="button" class="brass-btn px-7 py-3.5 rounded-full font-mono text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center gap-2.5">
+          <span>Unlatch &amp; Step Across Threshold</span>
+          <span>&rarr;</span>
+        </button>
+
+        <div class="mt-4 flex items-center gap-4 font-mono text-xs">
+          <button id="skip-to-2026-btn" type="button" class="text-[#F2DFB6]/85 hover:text-[#F2D38B] underline underline-offset-4 transition-colors">
+            Skip Gate &rarr; 2026 Mode
+          </button>
+          <span class="text-[#F2DFB6]/40">|</span>
+          <button id="gate-hr-btn" type="button" class="text-[#F2DFB6]/85 hover:text-[#F2D38B] underline underline-offset-4 transition-colors">
+            Recruiter Dossier
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       STICKY DUAL-ERA + SANDOOK CONTROL HEADER
+       ========================================================= -->
+  <header class="sticky top-0 z-40 w-full border-b backdrop-blur-md transition-colors" style="background-color: color-mix(in srgb, var(--bg-surface) 92%, transparent); border-color: var(--border-color);">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <div class="w-7 h-7 rounded-sm brass-plaque flex items-center justify-center font-cinzel font-extrabold text-xs">S</div>
+        <span class="font-cinzel text-base sm:text-lg font-extrabold tracking-wider">SHIRSHANKIT</span>
+        <span id="header-year-badge" class="font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-sm border" style="border-color: var(--accent-brass); background-color: var(--bg-card); color: var(--accent-primary);">
+          ANNO 1968
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1.5 font-mono text-xs">
+        <button type="button" data-snap-year="1968" class="era-snap-btn px-2.5 py-1.5 rounded-sm border font-semibold transition-colors" style="border-color: var(--border-color);">
+          1968 &middot; Courtyard
+        </button>
+        <button type="button" data-snap-year="1997" class="era-snap-btn px-2.5 py-1.5 rounded-sm border font-semibold transition-colors" style="border-color: var(--border-color);">
+          1997 &middot; Threshold
+        </button>
+        <button type="button" data-snap-year="2026" class="era-snap-btn px-2.5 py-1.5 rounded-sm border font-semibold transition-colors" style="border-color: var(--border-color);">
+          2026 &middot; Code
+        </button>
+
+        <!-- Atmosphere Toggle (Attic Sun vs Brass Lantern) -->
+        <button id="atmosphere-btn" type="button" class="px-2.5 py-1.5 rounded-sm border transition-colors" style="border-color: var(--border-color); background-color: var(--bg-card);">
+          <span id="atmosphere-label">&#127982; Brass Lantern</span>
+        </button>
+
+        <!-- Auto-Sweep Toggle -->
+        <button id="auto-sweep-btn" type="button" class="px-2.5 py-1.5 rounded-sm border flex items-center gap-1.5 transition-colors" style="border-color: var(--border-color); background-color: var(--bg-card);">
+          <span id="sweep-dot" class="w-1.5 h-1.5 rounded-full bg-amber-600"></span>
+          <span id="sweep-label">Auto-Sweep</span>
+        </button>
+
+        <!-- Foley Sound Toggle -->
+        <button id="foley-toggle-btn" type="button" class="px-2.5 py-1.5 rounded-sm border flex items-center gap-1.5 transition-colors" style="border-color: var(--border-color); background-color: var(--bg-card);">
+          <span id="foley-dot" class="w-1.5 h-1.5 rounded-full bg-stone-400"></span>
+          <span id="foley-label">Foley: Off</span>
+        </button>
+
+        <!-- Revisit Gate -->
+        <button id="reopen-gate-btn" type="button" class="px-2.5 py-1.5 rounded-sm border transition-colors" style="border-color: var(--border-color); background-color: var(--bg-card);">
+          Gate
+        </button>
+
+        <!-- Quick Dossier (HR View) -->
+        <button id="open-hr-btn" type="button" class="brass-btn px-3.5 py-1.5 rounded-full font-bold">
+          Quick Dossier (HR View)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       MAIN ANCESTRAL VERANDA & HEIRLOOM SANDOOK CANVAS
+       ========================================================= -->
+  <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 pt-8 pb-32 space-y-12">
+
+    <!-- HERO VERANDA PLAQUE -->
+    <section class="era-card rounded-md p-6 sm:p-9 relative overflow-hidden">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+        <div class="space-y-3 max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-sm border font-mono text-xs font-semibold uppercase tracking-wider" style="border-color: var(--accent-secondary); color: var(--accent-secondary);">
+            <span class="w-2 h-2 rounded-full animate-pulse" style="background-color: var(--accent-secondary);"></span>
+            <span id="hero-era-subtitle">ANCESTRAL AANGAN VERANDA &bull; 1968 ARCHIVAL EDITION</span>
+          </div>
+
+          <h2 class="font-cinzel text-4xl sm:text-5xl font-extrabold tracking-tight">SHIRSHANKIT</h2>
+          <p class="text-lg sm:text-xl font-medium" style="color: var(--text-secondary);">
+            B.Tech CSE (AI &amp; ML) Undergraduate at <strong style="color: var(--text-primary);">SRMIST Delhi-NCR Campus</strong> &bull; Backend Systems, Databases &amp; Applied AI Builder &bull; <span class="font-mono text-sm">Ghaziabad, Uttar Pradesh</span>
+          </p>
+        </div>
+
+        <!-- Era Progress Indicator + Live GitHub Telemetry Card -->
+        <div class="p-4 rounded-sm border font-mono text-xs space-y-2.5 shrink-0 min-w-[270px]" style="border-color: var(--border-color); background-color: var(--bg-surface);">
+          <div class="flex justify-between items-center">
+            <span class="uppercase opacity-75">Chronometer</span>
+            <span id="hero-year-readout" class="font-bold text-sm" style="color: var(--accent-primary);">1968 CE</span>
+          </div>
+          <div class="w-full h-2 rounded-full bg-black/15 overflow-hidden">
+            <div id="hero-era-bar" class="h-full transition-all duration-150" style="width: 0%; background-color: var(--accent-brass);"></div>
+          </div>
+
+          <!-- Live GitHub Metadata & Telemetry Strip (sessionStorage cached) -->
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t text-center" style="border-color: var(--border-color);">
+            <div>
+              <div class="text-[9px] uppercase opacity-70">Repos</div>
+              <div id="gh-repos" class="font-bold text-sm" style="color: var(--accent-secondary);">—</div>
+            </div>
+            <div>
+              <div class="text-[9px] uppercase opacity-70">Stars</div>
+              <div id="gh-stars" class="font-bold text-sm" style="color: var(--accent-secondary);">—</div>
+            </div>
+            <div>
+              <div class="text-[9px] uppercase opacity-70">GH Ping</div>
+              <div id="gh-latency" class="font-bold text-sm" style="color: var(--accent-primary);">—</div>
+            </div>
+          </div>
+          <p class="text-[11px] opacity-80">Turn the brass Era Dial (bottom-right) or drag Sandook artifacts below.</p>
+        </div>
+      </div>
+
+      <!-- Contact, Resume PDF & Social Pills -->
+      <div class="mt-6 pt-5 border-t flex flex-wrap items-center gap-2.5 font-mono text-xs" style="border-color: var(--border-color);">
+        <a href="./assets/shirshankit_resume.pdf" download="Shirshankit_Resume.pdf" class="brass-btn px-3.5 py-2 rounded-sm font-bold">
+          Download Resume (PDF) ⤓
+        </a>
+        <a href="https://github.com/shirshankit" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-sm border font-semibold hover:opacity-85 transition-opacity" style="border-color: var(--border-color); background-color: var(--bg-surface);">
+          github.com/shirshankit ↗
+        </a>
+        <a href="https://www.linkedin.com/in/shirshankit" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-sm border font-semibold hover:opacity-85 transition-opacity" style="border-color: var(--border-color); background-color: var(--bg-surface);">
+          linkedin.com/in/shirshankit ↗
+        </a>
+        <button type="button" onclick="copyText('shirshankit@gmail.com', 'Email copied: shirshankit@gmail.com')" class="px-3.5 py-2 rounded-sm border font-semibold hover:opacity-85 transition-opacity" style="border-color: var(--border-color); background-color: var(--bg-surface);">
+          shirshankit@gmail.com 📋
+        </button>
+        <button type="button" onclick="copyText('+91-9897977137', 'Phone copied: +91-9897977137')" class="px-3.5 py-2 rounded-sm border font-semibold hover:opacity-85 transition-opacity" style="border-color: var(--border-color); background-color: var(--bg-surface);">
+          +91-9897977137 📋
+        </button>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 1: INTERACTIVE HEIRLOOM SANDOOK TEAK WORKBENCH (BLENDED FROM DEMO 3)
+         ========================================================= -->
+    <section class="space-y-4">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent-primary);">Section 01 // The Grandparent's Sandook Tabletop</p>
+          <h3 class="font-cinzel text-2xl sm:text-3xl font-extrabold mt-0.5">Interactive Heirloom Artifacts</h3>
+        </div>
+        <div class="flex items-center gap-2 font-mono text-xs">
+          <button id="tidy-desk-btn" type="button" class="px-3 py-1.5 rounded-sm border font-semibold transition-colors" style="border-color: var(--border-color); background-color: var(--bg-card);">
+            Tidy Desk ↺
+          </button>
+          <span class="hidden sm:inline opacity-75">Drag across teak wood &bull; Click any item to inspect</span>
+        </div>
+      </div>
+
+      <div id="sandook-workbench" class="rounded-md p-4 sm:p-6">
+        <!-- 6 Handwritten Copper-Gold Margin Notes Inscribed on the Wood (Reveal under Brass Lantern!) -->
+        <div class="hidden lg:block pointer-events-none">
+          <p class="margin-note absolute top-5 left-[31%] text-xl -rotate-2 max-w-xs">
+            "Normalized 3NF tables in MySQL 8.0 saved hours of manual stock tallying at Sri Mali Medical Hall."
+          </p>
+          <p class="margin-note absolute top-[43%] left-[3%] text-xl rotate-3 max-w-[230px]">
+            "Every great system starts like an old family ledger — structured, auditable, and built to endure."
+          </p>
+          <p class="margin-note absolute top-[45%] left-[36%] text-2xl -rotate-1 max-w-xs">
+            "Drag any artifact across the wood, or click to inspect in flat reading view &rarr;"
+          </p>
+          <p class="margin-note absolute top-[42%] right-[3%] text-xl -rotate-3 max-w-[235px]">
+            "Automated Render blueprint sync turns a git push into live PostgreSQL telemetry."
+          </p>
+          <p class="margin-note absolute bottom-5 left-[31%] text-xl rotate-2 max-w-xs">
+            "Consistency on LeetCode &rarr; clean patterns in arrays, graphs &amp; DP synced straight to GitHub."
+          </p>
+          <p class="margin-note absolute bottom-6 right-[29%] text-xl -rotate-2 max-w-[240px]">
+            "SRMIST AI/ML + Unlox &amp; Trivion internship: bridging foundational CS with real deployments."
+          </p>
+        </div>
+
+        <div id="tabletop-stage">
+          <!-- ARTIFACT 1: Folded Cyanotype Blueprint (PharmaLedger) -->
+          <article id="art-pharmaledger" data-modal="modal-pharmaledger"
+            data-default-left="2.5%" data-default-top="4%" data-default-rot="-2.5deg"
+            style="left: 2.5%; top: 4%; transform: rotate(-2.5deg);"
+            class="sandook-artifact cyanotype-card rounded-sm p-4 relative">
+            <div class="flex items-center justify-between border-b border-white/25 pb-2 mb-2.5">
+              <span class="font-mono text-[10px] tracking-widest uppercase text-[#93C5FD]">BLUEPRINT 01 &bull; PHARMALEDGER</span>
+              <span class="px-1.5 py-0.5 border border-red-400/80 text-red-300 font-mono text-[9px] font-bold uppercase -rotate-3">LIVE</span>
+            </div>
+            <h4 class="font-cinzel text-base font-bold leading-snug">Pharmacy Inventory &amp; GST Billing POS</h4>
+            <p class="font-mono text-[11px] text-[#BAE6FD] mt-1">MySQL 8.0 &bull; Python (FastAPI) &bull; HTML/JS</p>
+            <div class="mt-3 pt-2.5 border-t border-white/20 flex items-center justify-between font-mono text-[10px] text-[#E0F2FE]">
+              <span>3NF SCHEMA + REST POS</span>
+              <span class="underline">Inspect Sheet &rarr;</span>
+            </div>
+          </article>
+
+          <!-- ARTIFACT 2: Vintage Telemetry Strip-Chart Card (MiniDatadog) -->
+          <article id="art-minidatadog" data-modal="modal-minidatadog"
+            data-default-left="36.5%" data-default-top="11%" data-default-rot="1.8deg"
+            style="left: 36.5%; top: 11%; transform: rotate(1.8deg);"
+            class="sandook-artifact stripchart-card rounded-sm p-4 relative">
+            <div class="w-6 h-3 rounded-full border-2 border-[#B88635] absolute -top-1.5 right-6 bg-[#EED28C]/40"></div>
+            <div class="flex items-center justify-between border-b border-[#8E2420]/30 pb-1.5 mb-2">
+              <span class="font-mono text-[10px] font-bold tracking-widest text-[#8E2420]">LOG 02 &bull; MINIDATADOG</span>
+              <span class="font-mono text-[9px] text-[#24594B] font-bold">POSTGRESQL</span>
+            </div>
+            <h4 class="font-cinzel text-base font-extrabold text-[#23170E]">Service Observability Platform</h4>
+            <svg class="w-full h-9 my-1.5" viewBox="0 0 220 36" fill="none">
+              <path d="M2 22 H42 L52 8 L62 30 L72 14 L82 22 H132 L142 6 L152 28 L162 16 L172 22 H218" stroke="#8E2420" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <div class="flex items-center justify-between font-mono text-[10px] text-[#5B4A3B]">
+              <span>Render Blueprint Sync</span>
+              <span class="font-bold text-[#23170E] underline">Inspect Log &rarr;</span>
+            </div>
+          </article>
+
+          <!-- ARTIFACT 3: Deckle-Edged Sepia Portrait Card (Profile) -->
+          <article id="art-profile" data-modal="modal-profile"
+            data-default-left="70%" data-default-top="4%" data-default-rot="2.4deg"
+            style="left: 70%; top: 4%; transform: rotate(2.4deg);"
+            class="sandook-artifact sepia-card rounded-sm p-4 relative">
+            <span class="absolute top-1.5 left-1.5 w-3.5 h-3.5 border-t-4 border-l-4 border-[#1C140E]"></span>
+            <span class="absolute top-1.5 right-1.5 w-3.5 h-3.5 border-t-4 border-r-4 border-[#1C140E]"></span>
+            <span class="absolute bottom-1.5 left-1.5 w-3.5 h-3.5 border-b-4 border-l-4 border-[#1C140E]"></span>
+            <span class="absolute bottom-1.5 right-1.5 w-3.5 h-3.5 border-b-4 border-r-4 border-[#1C140E]"></span>
+            <div class="px-2 pt-1">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-[#7A541A] font-bold">PROFILE &bull; SHIRSHANKIT</p>
+              <h4 class="font-hand text-2xl font-bold text-[#24170E] leading-tight mt-0.5">Shirshankit — Ghaziabad, UP</h4>
+              <p class="text-sm font-semibold text-[#4A3728] mt-1">B.Tech CSE (AI &amp; ML) &bull; SRMIST</p>
+              <p class="text-xs text-[#5B4A3B] mt-1">Ops Mgr @ Sri Mali Medical Hall &bull; Unlox Ambassador</p>
+              <div class="mt-2.5 pt-2 border-t border-[#B89E72] flex justify-between items-center font-mono text-[10px]">
+                <span>2025 – 2029</span>
+                <span class="font-bold underline">Open Sheet &rarr;</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- ARTIFACT 4: Ribbon-Tied Credential Folio -->
+          <article id="art-certs" data-modal="modal-certs"
+            data-default-left="3%" data-default-top="56%" data-default-rot="1.6deg"
+            style="left: 3%; top: 56%; transform: rotate(1.6deg);"
+            class="sandook-artifact folio-card rounded-sm p-4 relative overflow-hidden">
+            <div class="absolute top-0 bottom-0 right-11 w-4 bg-[#8E2420] border-x border-[#5C1310] shadow"></div>
+            <div class="absolute top-1/2 -translate-y-1/2 right-7 w-12 h-12 rounded-full bg-gradient-to-br from-[#F3D58D] via-[#B88635] to-[#6E4B14] border-2 border-[#472E09] shadow-lg flex items-center justify-center font-cinzel font-extrabold text-xs text-[#1F1205]">
+              AI
+            </div>
+            <div class="pr-16">
+              <p class="font-mono text-[10px] uppercase tracking-widest text-[#5C3A12] font-bold">SEALS &amp; CREDENTIALS</p>
+              <h4 class="font-cinzel text-base font-extrabold mt-1">Unlox AI &amp; Trivion Tech</h4>
+              <p class="font-mono text-[10px] text-[#3B250C] mt-1.5">ID: UNXAI-INT-3045</p>
+              <p class="font-mono text-[10px] text-[#3B250C]">ID: UNXAI-1225-8171</p>
+              <p class="font-mono text-[10px] font-bold underline mt-2">Inspect Seals &rarr;</p>
+            </div>
+          </article>
+
+          <!-- ARTIFACT 5: Stitched Cloth Pocket Diary -->
+          <article id="art-diary" data-modal="modal-diary"
+            data-default-left="37%" data-default-top="58%" data-default-rot="-1.5deg"
+            style="left: 37%; top: 58%; transform: rotate(-1.5deg);"
+            class="sandook-artifact diary-card rounded-sm p-4 pl-12 relative">
+            <span class="absolute top-4 -right-1.5 w-2.5 h-5 rounded-r bg-[#8E2420]"></span>
+            <span class="absolute top-11 -right-1.5 w-2.5 h-5 rounded-r bg-[#24594B]"></span>
+            <span class="absolute top-18 -right-1.5 w-2.5 h-5 rounded-r bg-[#C2913B]"></span>
+            <p class="font-mono text-[10px] uppercase tracking-widest text-[#24594B] font-bold">NOTEBOOK &bull; DSA &amp; STACK</p>
+            <h4 class="font-hand text-2xl font-bold text-[#23170E] leading-tight mt-0.5">LeetCode &amp; Technical Stack</h4>
+            <p class="text-xs text-[#4A3B2F] mt-1">Python, Java, C, C++, SQL, FastAPI, MySQL 8.0, PostgreSQL</p>
+            <div class="mt-2.5 pt-2 border-t border-[#D6C6A8] flex justify-between items-center font-mono text-[10px]">
+              <span class="text-[#24594B] font-semibold">Arrays &bull; DP &bull; Graphs</span>
+              <span class="font-bold underline">Read Diary &rarr;</span>
+            </div>
+          </article>
+
+          <!-- ARTIFACT 6: Wax-Sealed Telegraph Envelope -->
+          <article id="art-contact" data-modal="modal-contact"
+            data-default-left="70%" data-default-top="56%" data-default-rot="-2.2deg"
+            style="left: 70%; top: 56%; transform: rotate(-2.2deg);"
+            class="sandook-artifact envelope-card rounded-sm p-4 relative">
+            <div class="flex items-center justify-between border-b border-[#B39A70] pb-1.5 mb-2">
+              <span class="font-mono text-[10px] font-bold tracking-widest text-[#8E2420]">DISPATCH &bull; CONTACT</span>
+              <span class="font-mono text-[9px] px-1.5 py-0.5 border border-[#5B4A3B] text-[#5B4A3B]">GHAZIABAD</span>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <h4 class="font-cinzel text-base font-extrabold">Telegraph &amp; Links</h4>
+                <p class="font-mono text-[11px] text-[#4A3B2F] mt-1">shirshankit@gmail.com</p>
+                <p class="font-mono text-[11px] text-[#4A3B2F]">+91-9897977137</p>
+              </div>
+              <div class="w-11 h-11 shrink-0 rounded-full bg-gradient-to-br from-[#B9312E] to-[#6E1614] border-2 border-[#4A0D0C] shadow-md flex items-center justify-center font-cinzel font-extrabold text-sm text-[#F6EFE0]">
+                S
+              </div>
+            </div>
+            <p class="font-mono text-[10px] font-bold underline mt-2.5 text-right">Break Seal &amp; Message &rarr;</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 2: FLAGSHIP PROJECTS (DUAL-CENTURY MORPHING CARDS FROM DEMO 4)
+         ========================================================= -->
+    <section class="space-y-6">
+      <div class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent-primary);">Section 02 // Dual-Century Engineering Specimens</p>
+          <h3 class="font-cinzel text-2xl sm:text-3xl font-extrabold mt-0.5">Flagship Projects</h3>
+        </div>
+        <span class="font-mono text-xs opacity-75">Use Era Dial or "Flip Century" on any card</span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-7">
+        <!-- PROJECT 1: PHARMALEDGER -->
+        <article class="era-card rounded-md p-6 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b" style="border-color: var(--border-color);">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-wider font-bold" style="color: var(--accent-secondary);">Specimen 01 &bull; Retail POS &amp; Database</span>
+                <h4 class="font-cinzel text-2xl font-extrabold mt-0.5">PharmaLedger</h4>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-flip-target="pharma" class="flip-century-btn px-2.5 py-1 rounded-sm border font-mono text-[11px] font-semibold" style="border-color: var(--border-color); background-color: var(--bg-surface);">
+                  Flip Century &#8644;
+                </button>
+                <a href="https://github.com/shirshankit/pharmaledger" target="_blank" rel="noopener noreferrer" class="brass-btn px-3 py-1 rounded-sm font-mono text-[11px] font-bold">
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+
+            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Pharmacy Inventory &amp; GST Billing POS System — designed with a normalized 3NF <strong>MySQL 8.0</strong> schema (triggers, stored procedures, EER modeling), <strong>Python (FastAPI)</strong> REST backend, and <strong>HTML/JavaScript</strong> web POS interface actively streamlining retail and stock operations at <strong>Sri Mali Medical Hall</strong>.
+            </p>
+
+            <!-- 1968 LAYER -->
+            <div id="pharma-1968" class="bahi-khata-surface rounded-sm p-4 border border-[#9E7E53] space-y-2">
+              <div class="flex items-center justify-between pl-6 border-b border-[#9E2A2B]/35 pb-1">
+                <span class="font-typewriter text-xs font-bold text-[#9E2A2B]">BAHI-KHATA &bull; SRI MALI MEDICAL HALL</span>
+                <span class="px-1.5 py-0.5 border border-[#9E2A2B] text-[#9E2A2B] font-typewriter text-[10px] font-bold -rotate-2">GST TAX STAMP</span>
+              </div>
+              <div class="pl-6 font-typewriter text-xs space-y-1">
+                <p><strong>Itemized Stock:</strong> Amoxicillin 500mg Caps &bull; Batch #AMX-500-B19</p>
+                <p><strong>Expiry Verified:</strong> 11/2027 &bull; Qty: 02 Strips &bull; Counter POS Issued</p>
+                <p class="italic text-[#5B4736]">"Replaced manual paper registers with real-time batch &amp; GST tracking."</p>
+              </div>
+            </div>
+
+            <!-- 2026 LAYER -->
+            <div id="pharma-2026" class="hidden rounded-sm bg-[#0E141D] text-[#E2E8F0] border border-cyan-500/35 p-4 font-mono text-xs space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] text-cyan-400 border-b border-slate-800 pb-1.5">
+                <span>POST /api/v1/invoices &bull; FastAPI + MySQL 8.0</span>
+                <span class="text-emerald-400">201 CREATED</span>
+              </div>
+              <pre class="overflow-x-auto text-[11px] leading-5 text-slate-300"><span class="text-amber-400">-- MySQL 8.0 Normalized 3NF Schema</span>
+CREATE TABLE batches (
+  batch_id INT PRIMARY KEY AUTO_INCREMENT,
+  sku VARCHAR(32) NOT NULL, expiry_date DATE NOT NULL,
+  stock_qty INT NOT NULL, gst_pct DECIMAL(4,2) NOT NULL
+);
+
+<span class="text-cyan-400">// FastAPI GST Invoice Response</span>
+{ "invoice_id": "SMMH-842", "batch": "AMX-500-B19",
+  "cgst": 14.40, "sgst": 14.40, "status": "BILLED" }</pre>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2.5 py-0.5 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">MySQL 8.0 (3NF)</span>
+            <span class="px-2.5 py-0.5 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">Python (FastAPI)</span>
+            <span class="px-2.5 py-0.5 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">HTML/JavaScript</span>
+          </div>
+        </article>
+
+        <!-- PROJECT 2: MINIDATADOG -->
+        <article class="era-card rounded-md p-6 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div class="flex flex-wrap items-start justify-between gap-2 pb-3 border-b" style="border-color: var(--border-color);">
+              <div>
+                <span class="font-mono text-[10px] uppercase tracking-wider font-bold" style="color: var(--accent-secondary);">Specimen 02 &bull; Service Observability</span>
+                <h4 class="font-cinzel text-2xl font-extrabold mt-0.5">MiniDatadog</h4>
+              </div>
+              <div class="flex items-center gap-2">
+                <button type="button" data-flip-target="minidatadog" class="flip-century-btn px-2.5 py-1 rounded-sm border font-mono text-[11px] font-semibold" style="border-color: var(--border-color); background-color: var(--bg-surface);">
+                  Flip Century &#8644;
+                </button>
+                <a href="https://github.com/shirshankit/Minidatadog" target="_blank" rel="noopener noreferrer" class="brass-btn px-3 py-1 rounded-sm font-mono text-[11px] font-bold">
+                  GitHub ↗
+                </a>
+              </div>
+            </div>
+
+            <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+              Full-Stack Service Observability Platform — lightweight application monitoring and metrics collection backed by <strong>PostgreSQL</strong> for structured telemetry storage, with automated continuous deployment on <strong>Render</strong> via GitHub blueprint synchronization.
+            </p>
+
+            <!-- 1968 LAYER -->
+            <div id="minidatadog-1968" class="rounded-sm border border-[#9E7E53] bg-[#EFE2C6] p-4 space-y-3 text-[#24170E]">
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <span class="font-typewriter text-[11px] font-bold uppercase text-[#9E2A2B]">BRASS GALVANOMETER &bull; HEARTBEAT</span>
+                  <p id="galvo-readout" class="font-typewriter text-sm font-bold mt-0.5">PULSE: 22.4 ms &bull; CIRCUIT CLOSED</p>
+                </div>
+                <button type="button" onclick="pulseGalvanometer()" class="brass-btn px-2.5 py-1 rounded-sm font-mono text-[11px] font-bold">
+                  Test Pulse
+                </button>
+              </div>
+              <svg class="w-44 h-20 mx-auto" viewBox="0 0 180 86">
+                <path d="M20 76 A70 70 0 0 1 160 76" fill="none" stroke="#8C6B43" stroke-width="8" stroke-linecap="round"/>
+                <path d="M20 76 A70 70 0 0 1 160 76" fill="none" stroke="#24170E" stroke-width="1.5" stroke-dasharray="3 7"/>
+                <line id="galvo-needle" x1="90" y1="76" x2="90" y2="16" stroke="#9E2A2B" stroke-width="2.5" stroke-linecap="round"/>
+                <circle cx="90" cy="76" r="6" fill="#B88635" stroke="#24170E" stroke-width="1.5"/>
+              </svg>
+              <div class="telegraph-tape px-3 py-1.5 font-typewriter text-[11px] tracking-widest text-center font-bold">
+                ..-. HEARTBEAT OK ..-. RENDER SYNC ..-. PG_STORE ACTIVE ..-.
+              </div>
+            </div>
+
+            <!-- 2026 LAYER -->
+            <div id="minidatadog-2026" class="hidden rounded-sm bg-[#0E141D] text-[#E2E8F0] border border-emerald-500/35 p-4 font-mono text-xs space-y-2.5">
+              <div class="flex items-center justify-between text-[11px] text-emerald-400 border-b border-slate-800 pb-1.5">
+                <span>RENDER BLUEPRINT: SYNCED (MAIN)</span>
+                <button type="button" onclick="refreshSparkline()" class="text-cyan-400 underline">Refresh Metrics ↻</button>
+              </div>
+              <svg class="w-full h-12" viewBox="0 0 260 44" fill="none">
+                <polyline id="sparkline-poly" points="4,30 36,24 68,28 100,14 132,22 164,12 196,19 228,10 256,16" stroke="#34D399" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <pre class="overflow-x-auto text-[11px] leading-5 text-slate-300"><span class="text-emerald-400">-- PostgreSQL Telemetry Query</span>
+SELECT service, ROUND(AVG(latency_ms), 2) AS p95_ms
+FROM telemetry_events GROUP BY service;</pre>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 font-mono text-[11px]">
+            <span class="px-2.5 py-0.5 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">Python</span>
+            <span class="px-2.5 py-0.5 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">PostgreSQL</span>
+            <span class="px-2.5 py-0.5 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">Render</span>
+            <span class="px-2.5 py-0.5 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">GitHub</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 3 & 4: CHRONICLE + TOOLING (FROM DEMO 4)
+         ========================================================= -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+      <div class="lg:col-span-7 era-card rounded-md p-6 space-y-5">
+        <div class="pb-3 border-b" style="border-color: var(--border-color);">
+          <p class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent-primary);">Section 03 // Chronicle</p>
+          <h3 class="font-cinzel text-2xl font-extrabold mt-0.5">Education &amp; Operations Experience</h3>
+        </div>
+
+        <div class="p-4 rounded-sm border space-y-1.5" style="border-color: var(--border-color); background-color: var(--bg-surface);">
+          <div class="flex flex-wrap justify-between items-baseline gap-2">
+            <h4 class="font-bold text-base">SRM Institute of Science and Technology (SRMIST)</h4>
+            <span class="font-mono text-xs font-semibold" style="color: var(--accent-primary);">Aug 2025 – May 2029 (Expected)</span>
+          </div>
+          <p class="text-sm font-semibold" style="color: var(--accent-secondary);">B.Tech in Computer Science and Engineering (Specialization: AI &amp; ML)</p>
+          <p class="font-mono text-xs opacity-80">Delhi-NCR Campus, Modinagar, Ghaziabad</p>
+          <p class="text-sm pt-1.5 border-t" style="border-color: var(--border-color); color: var(--text-secondary);">
+            <strong style="color: var(--text-primary);">Coursework:</strong> Data Structures &amp; Algorithms, DBMS, Operating Systems, OOP in Java, Computer Organization &amp; Architecture.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-sm border space-y-1.5" style="border-color: var(--border-color); background-color: var(--bg-surface);">
+          <div class="flex flex-wrap justify-between items-baseline gap-2">
+            <h4 class="font-bold text-base">Inventory &amp; Retail Operations Manager</h4>
+            <span class="font-mono text-xs font-semibold" style="color: var(--accent-secondary);">Sri Mali Medical Hall</span>
+          </div>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Managed stock procurement, supplier reconciliation, and daily retail operations across human pharmaceuticals, veterinary medicines, surgical supplies, and cosmetics; architected and deployed <strong style="color: var(--text-primary);">PharmaLedger</strong> for real-time stock and GST invoice tracking.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-sm border space-y-1" style="border-color: var(--border-color); background-color: var(--bg-surface);">
+          <div class="flex flex-wrap justify-between items-baseline gap-2">
+            <h4 class="font-bold text-base">Campus Ambassador — Unlox Academy</h4>
+            <span class="font-mono text-xs font-semibold" style="color: var(--accent-primary);">Jul 2026 – Present</span>
+          </div>
+          <p class="font-mono text-xs opacity-80">SRMIST Delhi-NCR Campus</p>
+          <p class="text-sm" style="color: var(--text-secondary);">
+            Coordinating student outreach, technical workshops, and peer engagement initiatives.
+          </p>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 era-card rounded-md p-6 space-y-5">
+        <div class="pb-3 border-b flex items-center justify-between gap-2" style="border-color: var(--border-color);">
+          <div>
+            <p class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent-primary);">Section 04 // Tooling</p>
+            <h3 id="stack-heading" class="font-cinzel text-2xl font-extrabold mt-0.5">Workshop Inventory</h3>
+          </div>
+          <span id="stack-file-badge" class="font-mono text-[11px] px-2 py-0.5 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">
+            INDEX-1968
+          </span>
+        </div>
+
+        <div class="space-y-3.5 text-xs font-mono">
+          <div>
+            <p class="uppercase font-bold mb-1.5" style="color: var(--accent-secondary);">Languages</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">Python</span>
+              <span class="px-2.5 py-1 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">Java</span>
+              <span class="px-2.5 py-1 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">C</span>
+              <span class="px-2.5 py-1 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">C++</span>
+              <span class="px-2.5 py-1 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">SQL</span>
+              <span class="px-2.5 py-1 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">HTML/JavaScript</span>
+            </div>
+          </div>
+
+          <div>
+            <p class="uppercase font-bold mb-1.5" style="color: var(--accent-secondary);">Backend &amp; Databases</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">FastAPI</span>
+              <span class="px-2.5 py-1 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">REST APIs</span>
+              <span class="px-2.5 py-1 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">MySQL 8.0</span>
+              <span class="px-2.5 py-1 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">PostgreSQL</span>
+            </div>
+          </div>
+
+          <div>
+            <p class="uppercase font-bold mb-1.5" style="color: var(--accent-secondary);">Tools &amp; Platforms</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2.5 py-1 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">Render</span>
+              <span class="px-2.5 py-1 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">Git</span>
+              <span class="px-2.5 py-1 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">GitHub</span>
+              <span class="px-2.5 py-1 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">Linux (Ubuntu)</span>
+              <span class="px-2.5 py-1 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">VS Code</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-sm border space-y-1.5" style="border-color: var(--border-color); background-color: var(--bg-surface);">
+          <p class="font-mono text-xs font-bold uppercase" style="color: var(--accent-primary);">Competitive Programming (LeetCode &rarr; GitHub)</p>
+          <p class="text-sm leading-relaxed" style="color: var(--text-secondary);">
+            Active LeetCode solver across <strong style="color: var(--text-primary);">arrays, strings, linked lists, dynamic programming, and graphs</strong>, synced automatically to <a href="https://github.com/shirshankit" target="_blank" rel="noopener noreferrer" class="underline font-semibold" style="color: var(--accent-secondary);">github.com/shirshankit</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: VERIFIED CREDENTIALS & CONCLAVES
+         ========================================================= -->
+    <section class="era-card rounded-md p-6 sm:p-7 space-y-5">
+      <div class="pb-3 border-b" style="border-color: var(--border-color);">
+        <p class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent-primary);">Section 05 // Seals &amp; Recognition</p>
+        <h3 class="font-cinzel text-2xl sm:text-3xl font-extrabold mt-0.5">Verified Credentials &amp; Conclaves</h3>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div class="p-5 rounded-sm border flex flex-col justify-between gap-3" style="border-color: var(--border-color); background-color: var(--bg-surface);">
+          <div>
+            <span class="font-mono text-[11px] font-bold uppercase" style="color: var(--accent-secondary);">Course Completion &bull; Dec 2025</span>
+            <h4 class="font-cinzel text-lg font-extrabold mt-1">Unlox Edge Certification in Artificial Intelligence</h4>
+            <p class="text-sm mt-1" style="color: var(--text-secondary);">Job Bridge Program specialized in Artificial Intelligence.</p>
+          </div>
+          <div class="pt-3 border-t flex items-center justify-between gap-2" style="border-color: var(--border-color);">
+            <span class="font-mono text-xs font-bold" style="color: var(--accent-primary);">ID: UNXAI-1225-8171</span>
+            <button type="button" onclick="copyText('UNXAI-1225-8171', 'Copied ID: UNXAI-1225-8171')" class="brass-btn px-3 py-1 rounded-sm font-mono text-xs font-bold">
+              Copy ID
+            </button>
+          </div>
+        </div>
+
+        <div class="p-5 rounded-sm border flex flex-col justify-between gap-3" style="border-color: var(--border-color); background-color: var(--bg-surface);">
+          <div>
+            <span class="font-mono text-[11px] font-bold uppercase" style="color: var(--accent-secondary);">Internship &amp; Project-Based Learning &bull; Jan 2026</span>
+            <h4 class="font-cinzel text-lg font-extrabold mt-1">Unlox &amp; Trivion Technology — AI Internship</h4>
+            <p class="text-sm mt-1" style="color: var(--text-secondary);">Completed internship &amp; project-based learning program in Artificial Intelligence.</p>
+          </div>
+          <div class="pt-3 border-t flex items-center justify-between gap-2" style="border-color: var(--border-color);">
+            <span class="font-mono text-xs font-bold" style="color: var(--accent-primary);">ID: UNXAI-INT-3045</span>
+            <button type="button" onclick="copyText('UNXAI-INT-3045', 'Copied ID: UNXAI-INT-3045')" class="brass-btn px-3 py-1 rounded-sm font-mono text-xs font-bold">
+              Copy ID
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-4 rounded-sm border text-sm space-y-1.5" style="border-color: var(--border-color); background-color: var(--bg-surface);">
+        <p><strong>NASSCOM Certification Candidate:</strong> Registered candidate for government-recognized NASSCOM certification via FutureSkills Prime (Oct 2026).</p>
+        <p><strong>Conclaves &amp; Hackathons:</strong> Attended Bharat Bodhan AI Conclave 2026 (Bharat Mandapam, New Delhi); participated in Tech-A-Thon 5.0 and SRM HackTag 1.0.</p>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 6: LIVE FREE DISPATCH STATION (1968 TELEGRAM <-> 2026 WEBHOOK)
+         ========================================================= -->
+    <section class="era-card rounded-md p-6 sm:p-7 space-y-6">
+      <div class="pb-3 border-b flex flex-wrap items-center justify-between gap-2" style="border-color: var(--border-color);">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest" style="color: var(--accent-primary);">Section 06 // Live Dispatch Station (100% Free)</p>
+          <h3 id="dispatch-heading" class="font-cinzel text-2xl sm:text-3xl font-extrabold mt-0.5">Indian Posts &amp; Telegraphs Form</h3>
+        </div>
+        <span id="dispatch-badge" class="font-mono text-xs px-3 py-1 rounded-sm border" style="border-color: var(--border-color); background-color: var(--bg-surface);">
+          FORM T-1968 &bull; STOP FORMAT
+        </span>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <form id="dispatch-form" class="lg:col-span-6 space-y-3.5">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="sender-name" class="block font-mono text-xs uppercase mb-1 opacity-80">Sender Name</label>
+              <input id="sender-name" name="name" type="text" required placeholder="Recruiter / Collaborator" class="w-full px-3.5 py-2 rounded-sm border text-sm focus:outline-none" style="border-color: var(--border-color); background-color: var(--bg-surface); color: var(--text-primary);" />
+            </div>
+            <div>
+              <label for="sender-email" class="block font-mono text-xs uppercase mb-1 opacity-80">Sender Email</label>
+              <input id="sender-email" name="email" type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2 rounded-sm border text-sm focus:outline-none" style="border-color: var(--border-color); background-color: var(--bg-surface); color: var(--text-primary);" />
+            </div>
+          </div>
+
+          <div>
+            <label for="disp-subject" class="block font-mono text-xs uppercase mb-1 opacity-80">Subject</label>
+            <input id="disp-subject" name="subject" type="text" placeholder="Portfolio Inquiry via Courtyard Threshold" class="w-full px-3.5 py-2 rounded-sm border text-sm focus:outline-none" style="border-color: var(--border-color); background-color: var(--bg-surface); color: var(--text-primary);" />
+          </div>
+
+          <div>
+            <label for="sender-msg" class="block font-mono text-xs uppercase mb-1 opacity-80">Dispatch Message</label>
+            <textarea id="sender-msg" name="message" rows="4" required placeholder="Hello Shirshankit, we reviewed your portfolio and would like to schedule a discussion..." class="w-full px-3.5 py-2 rounded-sm border text-sm focus:outline-none" style="border-color: var(--border-color); background-color: var(--bg-surface); color: var(--text-primary);"></textarea>
+          </div>
+
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <button type="submit" id="send-dispatch-btn" class="brass-btn px-5 py-2.5 rounded-sm font-mono text-xs font-bold uppercase tracking-wider">
+              Transmit Dispatch ↗
+            </button>
+            <button type="button" id="send-email-btn" class="px-4 py-2.5 rounded-sm border font-mono text-xs font-semibold" style="border-color: var(--border-color); background-color: var(--bg-surface);">
+              Open Mail Client
+            </button>
+            <button type="button" id="copy-dispatch-btn" class="px-4 py-2.5 rounded-sm border font-mono text-xs font-semibold" style="border-color: var(--border-color); background-color: var(--bg-surface);">
+              Copy Payload 📋
+            </button>
+          </div>
+
+          <p id="dispatch-status" role="status" aria-live="polite" class="font-mono text-xs min-h-[1.25rem]" style="color: var(--accent-secondary);"></p>
+        </form>
+
+        <div class="lg:col-span-6 space-y-3">
+          <div id="dispatch-preview-1968" class="telegram-form-surface rounded-sm p-5 font-typewriter text-xs space-y-2.5 shadow-inner">
+            <div class="flex justify-between items-center border-b-2 border-[#9E2A2B] pb-1.5">
+              <span class="font-bold text-[#9E2A2B]">INDIAN POSTS &amp; TELEGRAPHS</span>
+              <span class="text-[11px]">GHAZIABAD CIRCUIT</span>
+            </div>
+            <p><strong>TO:</strong> SHIRSHANKIT (SHIRSHANKIT@GMAIL.COM)</p>
+            <p id="tg-preview-from"><strong>FROM:</strong> VISITOR</p>
+            <p id="tg-preview-text" class="p-3 bg-white/60 border border-[#B89E74] leading-relaxed uppercase">
+              PORTFOLIO INQUIRY VIA COURTYARD THRESHOLD STOP. INTERESTED IN CONNECTING REGARDING SOFTWARE ENGINEERING AND AI OPPORTUNITIES STOP.
+            </p>
+          </div>
+
+          <div id="dispatch-preview-2026" class="hidden rounded-sm bg-[#0E141D] text-[#E2E8F0] border border-cyan-500/35 p-4 font-mono text-xs space-y-2">
+            <div class="flex justify-between items-center text-[11px] text-cyan-400 border-b border-slate-800 pb-1.5">
+              <span>POST https://formsubmit.co/ajax/shirshankit@gmail.com</span>
+              <span class="text-emerald-400">FREE · ZERO-KEY</span>
+            </div>
+            <pre id="json-webhook-pre" class="overflow-x-auto text-[11.5px] leading-5 text-slate-300"></pre>
+          </div>
+
+          <p class="font-mono text-[11px] opacity-75">
+            Delivers directly to <code>shirshankit@gmail.com</code> via free FormSubmit HTTPS endpoint, with automatic <code>mailto:</code> fallback when offline.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- =========================================================
+       SIGNATURE FLOATING ROTARY BRASS ERA DIAL (1968 <-> 2026)
+       ========================================================= -->
+  <aside id="era-dial-dock" aria-label="Rotary Brass Era Dial 1968 to 2026">
+    <div class="flex flex-col items-center">
+      <div id="chronometer-bezel" class="chronometer-bezel" role="slider" tabindex="0"
+           aria-label="Era Dial 1968 to 2026" aria-valuemin="1968" aria-valuemax="2026" aria-valuenow="1968"
+           title="Drag, scroll, or use +/- to turn the Era Dial (1968 – 2026)">
+        <div id="dial-rotor">
+          <div class="w-2.5 h-2.5 rounded-full bg-[#FF9E3D] border border-black mx-auto mt-0.5 shadow-[0_0_8px_#FF9E3D]"></div>
+        </div>
+        <div class="chronometer-face text-center px-2">
+          <span class="font-mono text-[8px] tracking-[0.22em] uppercase text-[#CBB792]">ERA DIAL</span>
+          <span id="dial-year-text" class="font-cinzel text-xl font-extrabold text-[#F5D993] leading-tight mt-0.5">1968</span>
+          <span id="dial-era-tag" class="font-mono text-[8px] uppercase text-[#72B88E] mt-0.5">COURTYARD</span>
+        </div>
+      </div>
+
+      <div class="mt-2 flex items-center gap-1.5 bg-[#1B120B]/90 px-2.5 py-1 rounded-full border border-[#B88635]/60 shadow-lg">
+        <button id="dial-minus-btn" type="button" aria-label="Decrease Year" class="w-6 h-6 rounded-full bg-[#2E1E12] hover:bg-[#462E1C] text-[#F2D38B] font-mono text-xs font-bold flex items-center justify-center">-</button>
+        <span class="font-mono text-[10px] text-[#DFCFAF] px-1">1968&harr;2026</span>
+        <button id="dial-plus-btn" type="button" aria-label="Increase Year" class="w-6 h-6 rounded-full bg-[#2E1E12] hover:bg-[#462E1C] text-[#F2D38B] font-mono text-xs font-bold flex items-center justify-center">+</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- =========================================================
+       FLAT READING SHEET MODALS FOR SANDOOK ARTIFACTS (FROM DEMO 3)
+       ========================================================= -->
+  <!-- MODAL 1: PHARMALEDGER -->
+  <div id="modal-pharmaledger" class="flat-modal hidden fixed inset-0 z-[75] reading-backdrop flex items-center justify-center p-4">
+    <div class="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-md border-2 border-[#B88635] bg-[#FAF6EE] text-[#1C1917] shadow-2xl">
+      <div class="px-5 py-3.5 bg-[#173F5F] text-white flex items-center justify-between">
+        <span class="font-mono text-xs uppercase tracking-wider">Blueprint 01 // Flat Reading Sheet</span>
+        <button type="button" class="close-modal px-3 py-1 rounded bg-white/15 hover:bg-white/25 font-mono text-xs">Close [Esc]</button>
+      </div>
+      <div class="p-6 space-y-5 font-sans">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#D6C9B2]">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded bg-red-100 text-red-800 font-mono text-[11px] font-bold mb-1">LIVE IN PRODUCTION — SRI MALI MEDICAL HALL</span>
+            <h2 class="font-cinzel text-2xl font-extrabold text-[#1C1917]">PharmaLedger</h2>
+            <p class="text-sm text-[#57534E]">Pharmacy Inventory &amp; GST Billing POS System</p>
+          </div>
+          <a href="https://github.com/shirshankit/pharmaledger" target="_blank" rel="noopener noreferrer" class="brass-btn px-4 py-2 rounded-sm font-mono text-xs font-bold">
+            GitHub Repo ↗
+          </a>
+        </div>
+
+        <div class="flex flex-wrap gap-2 font-mono text-xs">
+          <span class="px-2.5 py-1 rounded bg-[#1C1917] text-[#FAF6EE]">MySQL 8.0</span>
+          <span class="px-2.5 py-1 rounded bg-[#1C1917] text-[#FAF6EE]">Python (FastAPI)</span>
+          <span class="px-2.5 py-1 rounded bg-[#1C1917] text-[#FAF6EE]">HTML/JavaScript</span>
+        </div>
+
+        <div class="border border-[#C9B796] rounded-md overflow-hidden">
+          <div class="px-4 py-2 bg-[#EFE6D5] border-b border-[#C9B796] flex flex-wrap items-center justify-between gap-2">
+            <span class="font-mono text-xs font-bold text-[#1C1917]">Technical Inspection Mode</span>
+            <div class="inline-flex rounded overflow-hidden border border-[#8E601D] font-mono text-xs">
+              <button type="button" id="pl-tab-overview" onclick="togglePharmaTab('overview')" class="px-3 py-1 bg-[#1C1917] text-[#FAF6EE] font-semibold">System Overview</button>
+              <button type="button" id="pl-tab-code" onclick="togglePharmaTab('code')" class="px-3 py-1 bg-[#FAF6EE] text-[#1C1917]">Schema &amp; FastAPI Preview</button>
+            </div>
+          </div>
+
+          <div id="pl-panel-overview" class="p-4 bg-white space-y-2.5 text-sm text-[#292524] leading-relaxed">
+            <p><strong>Architecture:</strong> Designed a normalized 3NF relational schema in <strong>MySQL 8.0</strong> with triggers, stored procedures, and EER modeling to track medicine batches, expiry dates, supplier invoices, and GST tax slabs.</p>
+            <p><strong>Backend &amp; POS Interface:</strong> Built a <strong>Python FastAPI</strong> REST backend paired with a fast web-based Point-of-Sale interface actively deployed at <strong>Sri Mali Medical Hall</strong> to eliminate manual billing bottlenecks.</p>
+          </div>
+
+          <div id="pl-panel-code" class="hidden p-4 bg-[#141210] text-[#EDE6D8] font-mono text-xs leading-relaxed overflow-x-auto">
+            <pre><span class="text-[#72B88E]">-- MySQL 8.0 Batch &amp; Expiry Tracking (3NF)</span>
+CREATE TABLE batch_inventory (
+  batch_id INT PRIMARY KEY AUTO_INCREMENT,
+  sku_code VARCHAR(32) NOT NULL,
+  batch_no VARCHAR(32) UNIQUE NOT NULL,
+  expiry_date DATE NOT NULL,
+  units_available INT NOT NULL,
+  gst_rate DECIMAL(4,2) NOT NULL
+);
+
+<span class="text-[#E5A93C]"># FastAPI GST Billing Endpoint</span>
+@app.post("/api/v1/pos/checkout")
+def checkout_sale(order: POSOrder):
+    verified_items = stock_service.validate_expiry_and_qty(order.items)
+    return billing_service.generate_gst_invoice(verified_items)</pre>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: MINIDATADOG -->
+  <div id="modal-minidatadog" class="flat-modal hidden fixed inset-0 z-[75] reading-backdrop flex items-center justify-center p-4">
+    <div class="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-md border-2 border-[#B88635] bg-[#FAF6EE] text-[#1C1917] shadow-2xl">
+      <div class="px-5 py-3.5 bg-[#2A190E] text-[#F5E7CA] flex items-center justify-between">
+        <span class="font-mono text-xs uppercase tracking-wider text-[#E5C57D]">Log 02 // Flat Reading Sheet</span>
+        <button type="button" class="close-modal px-3 py-1 rounded bg-white/15 hover:bg-white/25 font-mono text-xs">Close [Esc]</button>
+      </div>
+      <div class="p-6 space-y-5 font-sans">
+        <div class="flex flex-wrap items-start justify-between gap-3 pb-4 border-b border-[#D6C9B2]">
+          <div>
+            <h2 class="font-cinzel text-2xl font-extrabold">MiniDatadog</h2>
+            <p class="text-sm text-[#57534E]">Full-Stack Service Observability Platform</p>
+          </div>
+          <a href="https://github.com/shirshankit/Minidatadog" target="_blank" rel="noopener noreferrer" class="brass-btn px-4 py-2 rounded-sm font-mono text-xs font-bold">
+            GitHub Repo ↗
+          </a>
+        </div>
+
+        <div class="flex flex-wrap gap-2 font-mono text-xs">
+          <span class="px-2.5 py-1 rounded bg-[#1C1917] text-[#FAF6EE]">Python</span>
+          <span class="px-2.5 py-1 rounded bg-[#1C1917] text-[#FAF6EE]">PostgreSQL</span>
+          <span class="px-2.5 py-1 rounded bg-[#1C1917] text-[#FAF6EE]">Render</span>
+          <span class="px-2.5 py-1 rounded bg-[#1C1917] text-[#FAF6EE]">GitHub</span>
+        </div>
+
+        <p class="text-sm text-[#292524] leading-relaxed">
+          Built a lightweight application monitoring and metrics collection service backed by <strong>PostgreSQL</strong> for structured log and telemetry storage. Configured automated continuous deployment and database provisioning on <strong>Render</strong> via GitHub blueprint synchronization.
+        </p>
+
+        <div class="p-4 rounded-md bg-[#141210] text-[#EDE6D8] border border-[#5E431B] space-y-3 font-mono">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs text-[#E5C57D] uppercase">Telemetry Readout</span>
+            <button type="button" onclick="simulateServicePing()" class="brass-btn px-3 py-1 rounded-sm text-xs font-bold">
+              Simulate Service Ping &#8635;
+            </button>
+          </div>
+          <div class="grid grid-cols-3 gap-3 text-xs">
+            <div class="p-2.5 rounded bg-[#1F1A16] border border-[#383028]">
+              <span class="text-[10px] text-[#A89F91] block">STATUS</span>
+              <span class="text-[#72B88E] font-bold text-sm">200 OK</span>
+            </div>
+            <div class="p-2.5 rounded bg-[#1F1A16] border border-[#383028]">
+              <span class="text-[10px] text-[#A89F91] block">LATENCY</span>
+              <span id="md-ping-ms" class="text-[#E5A93C] font-bold text-sm">19.4 ms</span>
+            </div>
+            <div class="p-2.5 rounded bg-[#1F1A16] border border-[#383028]">
+              <span class="text-[10px] text-[#A89F91] block">DB STORE</span>
+              <span class="text-[#89B4C4] font-bold text-sm">PostgreSQL</span>
+            </div>
+          </div>
+          <p id="md-ping-log" class="text-[11px] text-[#D8C7A8]">[TELEMETRY] Ping recorded to PostgreSQL metrics table via Render service.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: PROFILE & EXPERIENCE -->
+  <div id="modal-profile" class="flat-modal hidden fixed inset-0 z-[75] reading-backdrop flex items-center justify-center p-4">
+    <div class="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-md border-2 border-[#B88635] bg-[#FAF6EE] text-[#1C1917] shadow-2xl">
+      <div class="px-5 py-3.5 bg-[#2A190E] text-[#F5E7CA] flex items-center justify-between">
+        <span class="font-mono text-xs uppercase tracking-wider text-[#E5C57D]">Profile &amp; Experience // Flat Reading Sheet</span>
+        <button type="button" class="close-modal px-3 py-1 rounded bg-white/15 hover:bg-white/25 font-mono text-xs">Close [Esc]</button>
+      </div>
+      <div class="p-6 space-y-5 font-sans">
+        <div class="pb-3 border-b border-[#D6C9B2]">
+          <h2 class="font-cinzel text-2xl font-extrabold">Shirshankit</h2>
+          <p class="font-mono text-xs text-[#57534E] mt-0.5">Ghaziabad, Uttar Pradesh, India</p>
+        </div>
+
+        <div class="p-4 rounded border border-[#D6C9B2] bg-white space-y-1.5">
+          <span class="font-mono text-[10px] uppercase font-bold text-[#8E2420]">Education</span>
+          <div class="flex flex-wrap justify-between items-baseline gap-2">
+            <h3 class="font-bold text-base">SRM Institute of Science and Technology (SRMIST)</h3>
+            <span class="font-mono text-xs text-[#57534E]">Aug 2025 – May 2029 (Expected)</span>
+          </div>
+          <p class="text-sm font-medium text-[#24594B]">B.Tech in Computer Science &amp; Engineering (Specialization: Artificial Intelligence &amp; Machine Learning)</p>
+          <p class="font-mono text-xs text-[#57534E]">Delhi-NCR Campus, Modinagar, Ghaziabad</p>
+          <p class="text-sm text-[#292524] pt-2 border-t border-[#ECE4D5]">
+            <strong>Relevant Coursework:</strong> Data Structures &amp; Algorithms, Database Management Systems (DBMS), Operating Systems, Object-Oriented Programming in Java, Computer Organization &amp; Architecture.
+          </p>
+        </div>
+
+        <div class="space-y-3">
+          <span class="font-mono text-[10px] uppercase font-bold text-[#8E2420]">Experience &amp; Leadership</span>
+          <div class="p-4 rounded border border-[#D6C9B2] bg-white">
+            <div class="flex flex-wrap justify-between gap-2">
+              <h4 class="font-bold text-sm">Inventory &amp; Retail Operations Manager — Sri Mali Medical Hall</h4>
+              <span class="font-mono text-xs text-[#24594B]">Retail &amp; POS Operations</span>
+            </div>
+            <p class="text-sm text-[#44403C] mt-1">Managed stock procurement, supplier reconciliation, and daily retail operations across human pharmaceuticals, veterinary medicines, surgical supplies, and cosmetics; architected and deployed PharmaLedger for real-time stock and GST invoice tracking.</p>
+          </div>
+          <div class="p-4 rounded border border-[#D6C9B2] bg-white">
+            <div class="flex flex-wrap justify-between gap-2">
+              <h4 class="font-bold text-sm">Campus Ambassador — Unlox Academy</h4>
+              <span class="font-mono text-xs text-[#8E601D]">Jul 2026 – Present</span>
+            </div>
+            <p class="font-mono text-xs text-[#57534E]">SRMIST Delhi-NCR Campus</p>
+            <p class="text-sm text-[#44403C] mt-1">Representing Unlox Academy on campus, coordinating student outreach, technical workshops, and peer engagement initiatives.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: SEALS & CERTIFICATIONS -->
+  <div id="modal-certs" class="flat-modal hidden fixed inset-0 z-[75] reading-backdrop flex items-center justify-center p-4">
+    <div class="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-md border-2 border-[#B88635] bg-[#FAF6EE] text-[#1C1917] shadow-2xl">
+      <div class="px-5 py-3.5 bg-[#2A190E] text-[#F5E7CA] flex items-center justify-between">
+        <span class="font-mono text-xs uppercase tracking-wider text-[#E5C57D]">Seals &amp; Certifications // Flat Reading Sheet</span>
+        <button type="button" class="close-modal px-3 py-1 rounded bg-white/15 hover:bg-white/25 font-mono text-xs">Close [Esc]</button>
+      </div>
+      <div class="p-6 space-y-5 font-sans">
+        <h2 class="font-cinzel text-2xl font-extrabold pb-3 border-b border-[#D6C9B2]">Verified Credentials &amp; Conclaves</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="p-4 rounded border border-[#B88635] bg-white flex flex-col justify-between gap-3">
+            <div>
+              <span class="font-mono text-[10px] uppercase font-bold text-[#24594B]">Completed: Jan 2026</span>
+              <h3 class="font-bold text-base mt-1">AI Internship &amp; Project-Based Learning Program</h3>
+              <p class="text-xs text-[#57534E] mt-1">Unlox Academy in collaboration with Trivion Technology</p>
+            </div>
+            <div class="pt-2 border-t border-[#ECE4D5] flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-[#8E2420]">UNXAI-INT-3045</span>
+              <button type="button" onclick="copyText('UNXAI-INT-3045', 'Copied ID: UNXAI-INT-3045')" class="px-2.5 py-1 rounded bg-[#1C1917] text-[#FAF6EE] font-mono text-xs">Copy ID</button>
+            </div>
+          </div>
+
+          <div class="p-4 rounded border border-[#B88635] bg-white flex flex-col justify-between gap-3">
+            <div>
+              <span class="font-mono text-[10px] uppercase font-bold text-[#8E601D]">Issued: Dec 2025</span>
+              <h3 class="font-bold text-base mt-1">Unlox Edge Certification in Artificial Intelligence</h3>
+              <p class="text-xs text-[#57534E] mt-1">Unlox Academy (Job Bridge Program)</p>
+            </div>
+            <div class="pt-2 border-t border-[#ECE4D5] flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-[#8E2420]">UNXAI-1225-8171</span>
+              <button type="button" onclick="copyText('UNXAI-1225-8171', 'Copied ID: UNXAI-1225-8171')" class="px-2.5 py-1 rounded bg-[#1C1917] text-[#FAF6EE] font-mono text-xs">Copy ID</button>
+            </div>
+          </div>
+        </div>
+        <div class="p-4 rounded border border-[#D6C9B2] bg-white space-y-2 text-sm text-[#292524]">
+          <p><strong>NASSCOM FutureSkills Prime:</strong> Registered Candidate for Government-Recognized NASSCOM Certification via FutureSkills Prime (Oct 2026).</p>
+          <p><strong>Conclaves &amp; Hackathons:</strong> Attended Bharat Bodhan AI Conclave 2026 (Bharat Mandapam, New Delhi); participated in Tech-A-Thon 5.0 and SRM HackTag 1.0.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: POCKET DIARY (DSA & TECHNICAL SKILLS) -->
+  <div id="modal-diary" class="flat-modal hidden fixed inset-0 z-[75] reading-backdrop flex items-center justify-center p-4">
+    <div class="w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-md border-2 border-[#B88635] bg-[#FAF6EE] text-[#1C1917] shadow-2xl">
+      <div class="px-5 py-3.5 bg-[#27473B] text-[#F5E7CA] flex items-center justify-between">
+        <span class="font-mono text-xs uppercase tracking-wider">Pocket Diary // DSA &amp; Technical Stack</span>
+        <button type="button" class="close-modal px-3 py-1 rounded bg-white/15 hover:bg-white/25 font-mono text-xs">Close [Esc]</button>
+      </div>
+      <div class="p-6 space-y-5 font-sans">
+        <div class="p-4 rounded border border-[#D6C9B2] bg-white space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="font-cinzel text-lg font-extrabold text-[#27473B]">Competitive Programming &amp; DSA</h3>
+            <a href="https://github.com/shirshankit" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-[#8E2420] underline font-semibold">github.com/shirshankit ↗</a>
+          </div>
+          <p class="text-sm text-[#292524] leading-relaxed">
+            Active problem-solver on <strong>LeetCode</strong> across <strong>arrays</strong>, <strong>strings</strong>, <strong>linked lists</strong>, <strong>dynamic programming</strong>, and <strong>graphs</strong>, maintaining automated solution sync to GitHub.
+          </p>
+        </div>
+        <div class="space-y-3">
+          <div class="p-4 rounded border border-[#D6C9B2] bg-white">
+            <p class="font-mono text-xs font-bold uppercase text-[#8E2420] mb-2">Programming Languages</p>
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-2.5 py-1 rounded bg-[#1C1917] text-[#FAF6EE]">Python</span>
+              <span class="px-2.5 py-1 rounded bg-[#1C1917] text-[#FAF6EE]">Java</span>
+              <span class="px-2.5 py-1 rounded bg-[#1C1917] text-[#FAF6EE]">C</span>
+              <span class="px-2.5 py-1 rounded bg-[#1C1917] text-[#FAF6EE]">C++</span>
+              <span class="px-2.5 py-1 rounded bg-[#1C1917] text-[#FAF6EE]">SQL</span>
+              <span class="px-2.5 py-1 rounded bg-[#1C1917] text-[#FAF6EE]">HTML/JavaScript</span>
+            </div>
+          </div>
+          <div class="p-4 rounded border border-[#D6C9B2] bg-white">
+            <p class="font-mono text-xs font-bold uppercase text-[#24594B] mb-2">Backend &amp; Databases</p>
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-2.5 py-1 rounded bg-[#24594B] text-white">FastAPI</span>
+              <span class="px-2.5 py-1 rounded bg-[#24594B] text-white">REST APIs</span>
+              <span class="px-2.5 py-1 rounded bg-[#24594B] text-white">MySQL 8.0</span>
+              <span class="px-2.5 py-1 rounded bg-[#24594B] text-white">PostgreSQL</span>
+            </div>
+          </div>
+          <div class="p-4 rounded border border-[#D6C9B2] bg-white">
+            <p class="font-mono text-xs font-bold uppercase text-[#8E601D] mb-2">Cloud, Tools &amp; OS</p>
+            <div class="flex flex-wrap gap-2 font-mono text-xs">
+              <span class="px-2.5 py-1 rounded bg-[#6E4B14] text-white">Render</span>
+              <span class="px-2.5 py-1 rounded bg-[#6E4B14] text-white">Git</span>
+              <span class="px-2.5 py-1 rounded bg-[#6E4B14] text-white">GitHub</span>
+              <span class="px-2.5 py-1 rounded bg-[#6E4B14] text-white">Linux (Ubuntu)</span>
+              <span class="px-2.5 py-1 rounded bg-[#6E4B14] text-white">VS Code</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 6: WAX-SEALED TELEGRAPH ENVELOPE (LIVE FREE DISPATCH) -->
+  <div id="modal-contact" class="flat-modal hidden fixed inset-0 z-[75] reading-backdrop flex items-center justify-center p-4">
+    <div class="w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-md border-2 border-[#B88635] bg-[#FAF6EE] text-[#1C1917] shadow-2xl">
+      <div class="px-5 py-3.5 bg-[#2A190E] text-[#F5E7CA] flex items-center justify-between">
+        <span class="font-mono text-xs uppercase tracking-wider text-[#E5C57D]">Telegraph Dispatch // Contact Shirshankit</span>
+        <button type="button" class="close-modal px-3 py-1 rounded bg-white/15 hover:bg-white/25 font-mono text-xs">Close [Esc]</button>
+      </div>
+      <div class="p-6 space-y-5 font-sans">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 font-mono text-xs">
+          <div class="p-3 rounded border border-[#D6C9B2] bg-white flex items-center justify-between gap-2">
+            <span class="truncate font-semibold">shirshankit@gmail.com</span>
+            <button type="button" onclick="copyText('shirshankit@gmail.com', 'Email copied!')" class="px-2.5 py-1 rounded bg-[#1C1917] text-[#FAF6EE] text-[11px]">Copy</button>
+          </div>
+          <div class="p-3 rounded border border-[#D6C9B2] bg-white flex items-center justify-between gap-2">
+            <span class="font-semibold">+91-9897977137</span>
+            <button type="button" onclick="copyText('+91-9897977137', 'Phone copied!')" class="px-2.5 py-1 rounded bg-[#1C1917] text-[#FAF6EE] text-[11px]">Copy</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 font-mono text-xs">
+          <a href="https://github.com/shirshankit" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded bg-[#1C1917] text-[#FAF6EE]">GitHub: github.com/shirshankit ↗</a>
+          <a href="https://www.linkedin.com/in/shirshankit" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded bg-[#24594B] text-white">LinkedIn: linkedin.com/in/shirshankit ↗</a>
+        </div>
+
+        <form id="sandook-dispatch-form" class="p-4 rounded border border-[#C9B796] bg-[#EFE5D1] space-y-3">
+          <p class="font-mono text-xs font-bold uppercase text-[#8E2420]">Compose Live Dispatch (100% Free HTTPS + Mailto Fallback)</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <input id="sd-name" type="text" required placeholder="Sender Name" class="px-3 py-2 rounded border border-[#B59E76] bg-white text-sm focus:outline-none focus:border-[#8E2420]" />
+            <input id="sd-email" type="email" required placeholder="Your Email" class="px-3 py-2 rounded border border-[#B59E76] bg-white text-sm focus:outline-none focus:border-[#8E2420]" />
+          </div>
+          <textarea id="sd-msg" rows="3" required placeholder="Write your message for Shirshankit..." class="w-full px-3 py-2 rounded border border-[#B59E76] bg-white text-sm focus:outline-none focus:border-[#8E2420]"></textarea>
+          <div class="flex items-center gap-3 flex-wrap">
+            <button type="submit" class="brass-btn px-5 py-2 rounded-sm font-mono text-xs font-bold uppercase tracking-wider">
+              Transmit Dispatch ↗
+            </button>
+            <span id="sd-status" class="font-mono text-xs text-[#24594B]"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       RECRUITER FAST-TRACK MODAL ("QUICK DOSSIER · HR VIEW")
+       ========================================================= -->
+  <div id="hr-dossier-modal" class="hidden fixed inset-0 z-[90] overflow-y-auto bg-[#F8F5EE] text-[#1C1917] font-sans">
+    <div class="max-w-4xl mx-auto px-4 sm:px-8 py-8 space-y-6">
+      <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b-2 border-[#1C1917]">
+        <div>
+          <span class="font-mono text-[10px] uppercase tracking-widest text-[#9E2A2B] font-bold">Executive Recruiter Summary</span>
+          <h2 class="font-cinzel text-2xl sm:text-3xl font-extrabold">Shirshankit</h2>
+          <p class="font-mono text-xs text-[#57534E] mt-0.5">B.Tech CSE (AI &amp; ML) &bull; SRMIST Delhi-NCR Campus &bull; Ghaziabad, Uttar Pradesh</p>
+        </div>
+        <button id="close-hr-btn" type="button" class="brass-btn px-4 py-2 rounded-full font-mono text-xs font-bold">
+          &larr; Return to Courtyard
+        </button>
+      </div>
+
+      <div class="flex flex-wrap gap-2 font-mono text-xs">
+        <a href="./assets/shirshankit_resume.pdf" download="Shirshankit_Resume.pdf" class="brass-btn px-3.5 py-1.5 rounded font-bold">
+          Download Resume (PDF) ⤓
+        </a>
+        <a href="https://github.com/shirshankit" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded bg-[#1C1917] text-white">github.com/shirshankit ↗</a>
+        <a href="https://www.linkedin.com/in/shirshankit" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded bg-[#24594B] text-white">linkedin.com/in/shirshankit ↗</a>
+        <button type="button" onclick="copyText('shirshankit@gmail.com', 'Email copied!')" class="px-3 py-1.5 rounded bg-[#EFE5D1] border border-[#C9B796]">shirshankit@gmail.com 📋</button>
+        <button type="button" onclick="copyText('+91-9897977137', 'Phone copied!')" class="px-3 py-1.5 rounded bg-[#EFE5D1] border border-[#C9B796]">+91-9897977137 📋</button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded border border-[#D6C9B2] bg-white">
+          <div class="flex justify-between items-start gap-2">
+            <h3 class="font-bold text-base">PharmaLedger — Pharmacy Inventory &amp; GST Billing POS</h3>
+            <a href="https://github.com/shirshankit/pharmaledger" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-[#9E2A2B] underline shrink-0">GitHub ↗</a>
+          </div>
+          <p class="font-mono text-[11px] text-[#24594B] mt-1">MySQL 8.0 &bull; Python (FastAPI) &bull; HTML/JavaScript</p>
+          <p class="text-xs text-[#44403C] mt-2 leading-relaxed">Normalized 3NF MySQL 8.0 schema, FastAPI REST backend, and web POS actively used at Sri Mali Medical Hall for batch inventory, expiry dates, and GST billing.</p>
+        </div>
+        <div class="p-4 rounded border border-[#D6C9B2] bg-white">
+          <div class="flex justify-between items-start gap-2">
+            <h3 class="font-bold text-base">MiniDatadog — Full-Stack Service Observability</h3>
+            <a href="https://github.com/shirshankit/Minidatadog" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-[#9E2A2B] underline shrink-0">GitHub ↗</a>
+          </div>
+          <p class="font-mono text-[11px] text-[#24594B] mt-1">Python &bull; PostgreSQL &bull; Render &bull; GitHub</p>
+          <p class="text-xs text-[#44403C] mt-2 leading-relaxed">Application monitoring and metrics collection service backed by PostgreSQL with automated continuous deployment on Render via GitHub blueprint sync.</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="p-4 rounded border border-[#D6C9B2] bg-white space-y-1.5">
+          <h3 class="font-mono text-xs uppercase font-bold text-[#9E2A2B]">Education</h3>
+          <p class="font-bold text-sm">SRM Institute of Science and Technology (SRMIST)</p>
+          <p class="text-xs text-[#57534E]">B.Tech CSE (AI &amp; ML) &bull; Delhi-NCR Campus, Modinagar, Ghaziabad &bull; Aug 2025 – May 2029 (Expected)</p>
+          <p class="text-xs text-[#44403C]"><strong>Coursework:</strong> Data Structures &amp; Algorithms, DBMS, Operating Systems, OOP in Java, Computer Organization &amp; Architecture.</p>
+        </div>
+        <div class="p-4 rounded border border-[#D6C9B2] bg-white space-y-1.5">
+          <h3 class="font-mono text-xs uppercase font-bold text-[#9E2A2B]">Experience &amp; Leadership</h3>
+          <ul class="text-xs text-[#44403C] space-y-1.5 list-disc pl-4">
+            <li><strong>Inventory &amp; Retail Operations Manager</strong> — Sri Mali Medical Hall</li>
+            <li><strong>AI Intern</strong> — Unlox Academy &amp; Trivion Technology (Completed Jan 2026 &bull; ID: UNXAI-INT-3045)</li>
+            <li><strong>Campus Ambassador</strong> — Unlox Academy, SRMIST Delhi-NCR Campus (Jul 2026 – Present)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="p-4 rounded border border-[#D6C9B2] bg-white space-y-2.5 text-xs">
+        <p><strong>Languages:</strong> Python, Java, C, C++, SQL, HTML/JavaScript</p>
+        <p><strong>Backend &amp; Databases:</strong> FastAPI, REST APIs, MySQL 8.0, PostgreSQL</p>
+        <p><strong>Tools &amp; Platforms:</strong> Render, Git, GitHub, Linux (Ubuntu), VS Code</p>
+        <div class="pt-2 border-t border-[#ECE4D5] flex flex-wrap items-center gap-2">
+          <strong>Credential IDs:</strong>
+          <button type="button" onclick="copyText('UNXAI-1225-8171', 'Copied ID: UNXAI-1225-8171')" class="px-2.5 py-1 rounded bg-[#EFE5D1] font-mono">UNXAI-1225-8171 (Unlox Edge AI) 📋</button>
+          <button type="button" onclick="copyText('UNXAI-INT-3045', 'Copied ID: UNXAI-INT-3045')" class="px-2.5 py-1 rounded bg-[#EFE5D1] font-mono">UNXAI-INT-3045 (Unlox &amp; Trivion AI Internship) 📋</button>
+        </div>
+        <p class="text-[#57534E]"><strong>Competitive Programming &amp; Events:</strong> Active LeetCode solver (arrays, strings, linked lists, DP, graphs) synced to GitHub &bull; NASSCOM Certification Candidate (FutureSkills Prime, Oct 2026) &bull; Bharat Bodhan AI Conclave 2026 &bull; Tech-A-Thon 5.0 &bull; SRM HackTag 1.0.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       UNIFIED JAVASCRIPT ENGINE (ERA DIAL + SANDOOK + FOLEY + TELEMETRY + DISPATCH)
+       ========================================================= -->
+  <script>
+    // =========================================================
+    // 1. UNIFIED WEB AUDIO FOLEY SYNTHESIZER (Muted by Default)
+    // =========================================================
+    let foleyEnabled = false;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (Ctx) audioCtx = new Ctx();
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playRatchetTick(freq = 640) {
+      if (!foleyEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(210, now + 0.032);
+        gain.gain.setValueAtTime(0.11, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.035);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.036);
+      } catch (e) {}
+    }
+
+    function playGateClink() {
+      if (!foleyEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.exponentialRampToValueAtTime(82, now + 0.28);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.3);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.31);
+      } catch (e) {}
+    }
+
+    function playPaperRustle() {
+      if (!foleyEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const len = Math.floor(ctx.sampleRate * 0.12);
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const ch = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / len);
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'highpass';
+        filter.frequency.value = 1400;
+        const gain = ctx.createGain();
+        gain.gain.setValueAtTime(0.08, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start(now);
+      } catch (e) {}
+    }
+
+    function playWoodThud(freq = 155) {
+      if (!foleyEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.frequency.exponentialRampToValueAtTime(55, now + 0.09);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.095);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      } catch (e) {}
+    }
+
+    const foleyToggleBtn = document.getElementById('foley-toggle-btn');
+    const foleyDot = document.getElementById('foley-dot');
+    const foleyLabel = document.getElementById('foley-label');
+
+    foleyToggleBtn.addEventListener('click', () => {
+      foleyEnabled = !foleyEnabled;
+      foleyLabel.textContent = foleyEnabled ? 'Foley: On' : 'Foley: Off';
+      foleyDot.className = foleyEnabled
+        ? 'w-1.5 h-1.5 rounded-full bg-emerald-400'
+        : 'w-1.5 h-1.5 rounded-full bg-stone-400';
+      if (foleyEnabled) playRatchetTick(780);
+    });
+
+    // =========================================================
+    // 2. COURTYARD GATE ENTRANCE & MOUSE JAALI PARALLAX
+    // =========================================================
+    const gateOverlay = document.getElementById('courtyard-gate-overlay');
+    const hrModal = document.getElementById('hr-dossier-modal');
+
+    function openCourtyardGate() {
+      playGateClink();
+      gateOverlay.classList.add('gate-opened');
+    }
+
+    document.getElementById('step-threshold-btn').addEventListener('click', openCourtyardGate);
+    document.getElementById('padlock-trigger').addEventListener('click', openCourtyardGate);
+
+    document.getElementById('skip-to-2026-btn').addEventListener('click', () => {
+      gateOverlay.classList.add('gate-opened');
+      setEraYear(2026, false);
+    });
+
+    document.getElementById('gate-hr-btn').addEventListener('click', () => {
+      gateOverlay.classList.add('gate-opened');
+      hrModal.classList.remove('hidden');
+    });
+
+    document.getElementById('reopen-gate-btn').addEventListener('click', () => {
+      playGateClink();
+      gateOverlay.classList.remove('gate-opened');
+    });
+
+    const jaaliLayer = document.getElementById('jaali-shadow-layer');
+    window.addEventListener('mousemove', e => {
+      const rx = ((e.clientX / window.innerWidth) - 0.5) * 26;
+      const ry = ((e.clientY / window.innerHeight) - 0.5) * 20;
+      jaaliLayer.style.setProperty('--px', `${rx.toFixed(1)}px`);
+      jaaliLayer.style.setProperty('--py', `${ry.toFixed(1)}px`);
+    }, { passive: true });
+
+    // =========================================================
+    // 3. BRASS LANTERN SPOTLIGHT & MARGIN NOTES (FROM DEMO 3)
+    // =========================================================
+    const atmosphereBtn = document.getElementById('atmosphere-btn');
+    const atmosphereLabel = document.getElementById('atmosphere-label');
+    const lanternSpotlight = document.getElementById('lantern-spotlight');
+    const marginNotes = document.querySelectorAll('.margin-note');
+
+    function setAtmosphere(mode) {
+      if (mode === 'lantern') {
+        document.body.classList.add('lantern-mode');
+        atmosphereLabel.innerHTML = '&#9728; Attic Sun';
+      } else {
+        document.body.classList.remove('lantern-mode');
+        atmosphereLabel.innerHTML = '&#127982; Brass Lantern';
+      }
+      try { localStorage.setItem('shirshankit_sandook_mode', mode); } catch (e) {}
+    }
+
+    let savedAtmos = 'sun';
+    try { savedAtmos = localStorage.getItem('shirshankit_sandook_mode') || 'sun'; } catch (e) {}
+    setAtmosphere(savedAtmos);
+
+    atmosphereBtn.addEventListener('click', () => {
+      playWoodThud(340);
+      const next = document.body.classList.contains('lantern-mode') ? 'sun' : 'lantern';
+      setAtmosphere(next);
+    });
+
+    function updateLanternPosition(clientX, clientY) {
+      lanternSpotlight.style.setProperty('--lx', `${clientX}px`);
+      lanternSpotlight.style.setProperty('--ly', `${clientY}px`);
+      if (!document.body.classList.contains('lantern-mode')) return;
+      marginNotes.forEach(note => {
+        const rect = note.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const dist = Math.hypot(clientX - cx, clientY - cy);
+        note.classList.toggle('lantern-lit', dist < 245);
+      });
+    }
+
+    window.addEventListener('mousemove', e => updateLanternPosition(e.clientX, e.clientY), { passive: true });
+    window.addEventListener('touchmove', e => {
+      if (e.touches[0]) updateLanternPosition(e.touches[0].clientX, e.touches[0].clientY);
+    }, { passive: true });
+
+    // =========================================================
+    // 4. DRAGGABLE & CLICKABLE SANDOOK ARTIFACTS + TIDY DESK
+    // =========================================================
+    const artifacts = document.querySelectorAll('.sandook-artifact');
+    const stageEl = document.getElementById('tabletop-stage');
+    let topZ = 20;
+
+    artifacts.forEach(el => {
+      let isPointerDown = false;
+      let hasDragged = false;
+      let startX = 0;
+      let startY = 0;
+      let origLeft = 0;
+      let origTop = 0;
+
+      el.addEventListener('pointerdown', e => {
+        if (e.button !== undefined && e.button !== 0) return;
+        isPointerDown = true;
+        hasDragged = false;
+        startX = e.clientX;
+        startY = e.clientY;
+        origLeft = el.offsetLeft;
+        origTop = el.offsetTop;
+        topZ += 1;
+        el.style.zIndex = topZ;
+        el.setPointerCapture(e.pointerId);
+      });
+
+      el.addEventListener('pointermove', e => {
+        if (!isPointerDown) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+
+        if (!hasDragged && Math.hypot(dx, dy) > 6) {
+          hasDragged = true;
+          el.classList.add('is-dragging');
+          playPaperRustle();
+        }
+
+        if (hasDragged && window.innerWidth >= 1024) {
+          const maxLeft = Math.max(0, stageEl.clientWidth - el.offsetWidth);
+          const maxTop = Math.max(0, stageEl.clientHeight - el.offsetHeight);
+          const nextLeft = Math.min(Math.max(0, origLeft + dx), maxLeft);
+          const nextTop = Math.min(Math.max(0, origTop + dy), maxTop);
+          el.style.left = `${nextLeft}px`;
+          el.style.top = `${nextTop}px`;
+        }
+      });
+
+      el.addEventListener('pointerup', e => {
+        if (!isPointerDown) return;
+        isPointerDown = false;
+        if (el.hasPointerCapture(e.pointerId)) el.releasePointerCapture(e.pointerId);
+
+        if (hasDragged) {
+          el.classList.remove('is-dragging');
+          playWoodThud(145);
+        } else {
+          playWoodThud(360);
+          const modalId = el.getAttribute('data-modal');
+          const modalEl = document.getElementById(modalId);
+          if (modalEl) modalEl.classList.remove('hidden');
+        }
+      });
+
+      el.addEventListener('pointercancel', () => {
+        isPointerDown = false;
+        el.classList.remove('is-dragging');
+      });
+    });
+
+    document.getElementById('tidy-desk-btn').addEventListener('click', () => {
+      playWoodThud(260);
+      artifacts.forEach((el, idx) => {
+        el.classList.add('tidying');
+        el.style.left = el.getAttribute('data-default-left');
+        el.style.top = el.getAttribute('data-default-top');
+        el.style.transform = `rotate(${el.getAttribute('data-default-rot')})`;
+        el.style.zIndex = 10 + idx;
+        setTimeout(() => el.classList.remove('tidying'), 600);
+      });
+      showToast('Artifacts tidied back to curated positions');
+    });
+
+    // =========================================================
+    // 5. FLAT READING SHEET MODALS & INTERACTIVE WIDGETS
+    // =========================================================
+    function closeAllFlatModals() {
+      document.querySelectorAll('.flat-modal').forEach(m => m.classList.add('hidden'));
+    }
+
+    document.querySelectorAll('.close-modal').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playWoodThud(240);
+        closeAllFlatModals();
+      });
+    });
+
+    document.querySelectorAll('.flat-modal').forEach(modal => {
+      modal.addEventListener('click', e => {
+        if (e.target === modal) closeAllFlatModals();
+      });
+    });
+
+    function togglePharmaTab(tab) {
+      playWoodThud(320);
+      const ov = document.getElementById('pl-panel-overview');
+      const cd = document.getElementById('pl-panel-code');
+      const btnOv = document.getElementById('pl-tab-overview');
+      const btnCd = document.getElementById('pl-tab-code');
+      if (tab === 'code') {
+        ov.classList.add('hidden');
+        cd.classList.remove('hidden');
+        btnCd.className = 'px-3 py-1 bg-[#1C1917] text-[#FAF6EE] font-semibold';
+        btnOv.className = 'px-3 py-1 bg-[#FAF6EE] text-[#1C1917]';
+      } else {
+        cd.classList.add('hidden');
+        ov.classList.remove('hidden');
+        btnOv.className = 'px-3 py-1 bg-[#1C1917] text-[#FAF6EE] font-semibold';
+        btnCd.className = 'px-3 py-1 bg-[#FAF6EE] text-[#1C1917]';
+      }
+    }
+
+    function simulateServicePing() {
+      playWoodThud(420);
+      const ms = (15 + Math.random() * 12).toFixed(1);
+      document.getElementById('md-ping-ms').textContent = `${ms} ms`;
+      const now = new Date().toTimeString().split(' ')[0];
+      document.getElementById('md-ping-log').textContent = `[${now}] GET /api/metrics 200 OK · latency=${ms}ms · persisted to PostgreSQL`;
+    }
+
+    // =========================================================
+    // 6. COLOR INTERPOLATION ENGINE & ROTARY ERA DIAL (1968 <-> 2026)
+    // =========================================================
+    const MIN_YEAR = 1968;
+    const MAX_YEAR = 2026;
+    let currentYear = 1968;
+    let pharmaFlipped = null;
+    let minidatadogFlipped = null;
+
+    function hexToRgb(hex) {
+      const clean = hex.replace('#', '');
+      const num = parseInt(clean, 16);
+      return [(num >> 16) & 255, (num >> 8) & 255, num & 255];
+    }
+
+    function lerpColor(hexA, hexB, t) {
+      const [r1, g1, b1] = hexToRgb(hexA);
+      const [r2, g2, b2] = hexToRgb(hexB);
+      const r = Math.round(r1 + (r2 - r1) * t);
+      const g = Math.round(g1 + (g2 - g1) * t);
+      const b = Math.round(b1 + (b2 - b1) * t);
+      return `rgb(${r}, ${g}, ${b})`;
+    }
+
+    function multiStopColor(stops, t) {
+      if (t <= 0.5) return lerpColor(stops[0], stops[1], t * 2);
+      return lerpColor(stops[1], stops[2], (t - 0.5) * 2);
+    }
+
+    function setEraYear(year, playTick = true) {
+      const clamped = Math.max(MIN_YEAR, Math.min(MAX_YEAR, Math.round(year)));
+      if (clamped !== currentYear && playTick) {
+        playRatchetTick(520 + (clamped - MIN_YEAR) * 5);
+      }
+      currentYear = clamped;
+
+      const t = (currentYear - MIN_YEAR) / (MAX_YEAR - MIN_YEAR);
+      const root = document.documentElement;
+
+      root.style.setProperty('--era', t.toFixed(3));
+      root.style.setProperty('--bg-primary', multiStopColor(['#F5ECDA', '#261C15', '#0A0F16'], t));
+      root.style.setProperty('--bg-surface', multiStopColor(['#EADBC1', '#33251B', '#111827'], t));
+      root.style.setProperty('--bg-card', multiStopColor(['#FBF6EB', '#2D2017', '#141D2B'], t));
+      root.style.setProperty('--text-primary', multiStopColor(['#261910', '#F5E4C3', '#F1F5F9'], t));
+      root.style.setProperty('--text-secondary', multiStopColor(['#5B4736', '#CBB692', '#94A3B8'], t));
+      root.style.setProperty('--border-color', multiStopColor(['#B99E74', '#8A6332', '#263549'], t));
+      root.style.setProperty('--accent-primary', multiStopColor(['#9E2A2B', '#F59E0B', '#38BDF8'], t));
+      root.style.setProperty('--accent-secondary', multiStopColor(['#24594B', '#FBBF24', '#34D399'], t));
+      root.style.setProperty('--jaali-opacity', Math.max(0, 0.24 * (1 - t * 1.35)).toFixed(3));
+      root.style.setProperty('--grid-opacity', Math.max(0, (t - 0.35) * 1.45).toFixed(3));
+
+      document.body.classList.toggle('era-modern-font', currentYear >= 1998);
+
+      const angle = -135 + t * 270;
+      document.getElementById('dial-rotor').style.transform = `rotate(${angle.toFixed(1)}deg)`;
+      document.getElementById('dial-year-text').textContent = currentYear;
+      document.getElementById('chronometer-bezel').setAttribute('aria-valuenow', String(currentYear));
+
+      const eraName = currentYear < 1988 ? 'COURTYARD' : currentYear < 2012 ? 'THRESHOLD' : 'MODERN IDE';
+      document.getElementById('dial-era-tag').textContent = eraName;
+      document.getElementById('header-year-badge').textContent = currentYear < 2000 ? `ANNO ${currentYear}` : `BUILD ${currentYear}`;
+      document.getElementById('hero-year-readout').textContent = `${currentYear} CE`;
+      document.getElementById('hero-era-bar').style.width = `${Math.round(t * 100)}%`;
+
+      document.getElementById('hero-era-subtitle').textContent =
+        currentYear < 1988
+          ? `ANCESTRAL AANGAN VERANDA · ${currentYear} ARCHIVAL EDITION`
+          : currentYear < 2012
+          ? `DUSK THRESHOLD TRANSITION · ${currentYear} HYBRID EDITION`
+          : `MIDNIGHT ENGINEERING WORKSPACE · ${currentYear} PRODUCTION BUILD`;
+
+      document.getElementById('stack-heading').textContent = currentYear >= 1998 ? 'stack.toml' : 'Workshop Inventory';
+      document.getElementById('stack-file-badge').textContent = currentYear >= 1998 ? 'TOML · v2026' : `INDEX-${currentYear}`;
+      document.getElementById('dispatch-heading').textContent = currentYear >= 1998 ? 'JSON Webhook Dispatch' : 'Indian Posts & Telegraphs Form';
+      document.getElementById('dispatch-badge').textContent = currentYear >= 1998 ? 'POST /v1/dispatch' : `FORM T-${currentYear} · STOP`;
+
+      const isModern = currentYear >= 1998;
+      syncSpecimenVisibility('pharma', pharmaFlipped !== null ? pharmaFlipped : isModern);
+      syncSpecimenVisibility('minidatadog', minidatadogFlipped !== null ? minidatadogFlipped : isModern);
+
+      document.getElementById('dispatch-preview-1968').classList.toggle('hidden', isModern);
+      document.getElementById('dispatch-preview-2026').classList.toggle('hidden', !isModern);
+
+      document.querySelectorAll('.era-snap-btn').forEach(btn => {
+        const snapYr = Number(btn.getAttribute('data-snap-year'));
+        const isActive = Math.abs(currentYear - snapYr) <= 12;
+        btn.style.backgroundColor = isActive ? 'var(--accent-brass)' : 'var(--bg-card)';
+        btn.style.color = isActive ? '#1E1105' : 'var(--text-primary)';
+      });
+
+      updateDispatchPreviews();
+    }
+
+    function syncSpecimenVisibility(prefix, showModern) {
+      const vintageEl = document.getElementById(`${prefix}-1968`);
+      const modernEl = document.getElementById(`${prefix}-2026`);
+      if (!vintageEl || !modernEl) return;
+      vintageEl.classList.toggle('hidden', showModern);
+      modernEl.classList.toggle('hidden', !showModern);
+    }
+
+    document.querySelectorAll('.flip-century-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        playRatchetTick(680);
+        const target = btn.getAttribute('data-flip-target');
+        if (target === 'pharma') {
+          const currentlyModern = !document.getElementById('pharma-2026').classList.contains('hidden');
+          pharmaFlipped = !currentlyModern;
+          syncSpecimenVisibility('pharma', pharmaFlipped);
+        } else if (target === 'minidatadog') {
+          const currentlyModern = !document.getElementById('minidatadog-2026').classList.contains('hidden');
+          minidatadogFlipped = !currentlyModern;
+          syncSpecimenVisibility('minidatadog', minidatadogFlipped);
+        }
+      });
+    });
+
+    document.querySelectorAll('.era-snap-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        stopAutoSweep();
+        pharmaFlipped = null;
+        minidatadogFlipped = null;
+        setEraYear(Number(btn.getAttribute('data-snap-year')), true);
+      });
+    });
+
+    // =========================================================
+    // 7. ROTARY DIAL DRAG, WHEEL, KEYBOARD & +/- BUTTONS
+    // =========================================================
+    const bezelEl = document.getElementById('chronometer-bezel');
+    let isDialDragging = false;
+    let lastAngle = 0;
+
+    function pointerAngle(clientX, clientY) {
+      const rect = bezelEl.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      return Math.atan2(clientY - cy, clientX - cx) * (180 / Math.PI);
+    }
+
+    bezelEl.addEventListener('pointerdown', e => {
+      stopAutoSweep();
+      isDialDragging = true;
+      lastAngle = pointerAngle(e.clientX, e.clientY);
+      bezelEl.setPointerCapture(e.pointerId);
+    });
+
+    bezelEl.addEventListener('pointermove', e => {
+      if (!isDialDragging) return;
+      const angle = pointerAngle(e.clientX, e.clientY);
+      let delta = angle - lastAngle;
+      if (delta > 180) delta -= 360;
+      if (delta < -180) delta += 360;
+      lastAngle = angle;
+
+      pharmaFlipped = null;
+      minidatadogFlipped = null;
+      setEraYear(currentYear + delta * 0.28, true);
+    });
+
+    bezelEl.addEventListener('pointerup', e => {
+      if (!isDialDragging) return;
+      isDialDragging = false;
+      if (bezelEl.hasPointerCapture(e.pointerId)) bezelEl.releasePointerCapture(e.pointerId);
+    });
+
+    bezelEl.addEventListener('pointercancel', () => { isDialDragging = false; });
+
+    bezelEl.addEventListener('wheel', e => {
+      e.preventDefault();
+      stopAutoSweep();
+      pharmaFlipped = null;
+      minidatadogFlipped = null;
+      const step = e.deltaY > 0 ? 3 : -3;
+      setEraYear(currentYear + step, true);
+    }, { passive: false });
+
+    bezelEl.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        stopAutoSweep();
+        setEraYear(currentYear + 5, true);
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        stopAutoSweep();
+        setEraYear(currentYear - 5, true);
+      }
+    });
+
+    document.getElementById('dial-minus-btn').addEventListener('click', () => {
+      stopAutoSweep();
+      pharmaFlipped = null;
+      minidatadogFlipped = null;
+      setEraYear(currentYear - 5, true);
+    });
+
+    document.getElementById('dial-plus-btn').addEventListener('click', () => {
+      stopAutoSweep();
+      pharmaFlipped = null;
+      minidatadogFlipped = null;
+      setEraYear(currentYear + 5, true);
+    });
+
+    // =========================================================
+    // 8. AUTO-SWEEP CENTURY ANIMATION TOGGLE
+    // =========================================================
+    let sweepTimer = null;
+    let sweepDirection = 1;
+    const autoSweepBtn = document.getElementById('auto-sweep-btn');
+    const sweepLabel = document.getElementById('sweep-label');
+    const sweepDot = document.getElementById('sweep-dot');
+
+    function stopAutoSweep() {
+      if (!sweepTimer) return;
+      clearInterval(sweepTimer);
+      sweepTimer = null;
+      sweepLabel.textContent = 'Auto-Sweep';
+      sweepDot.className = 'w-1.5 h-1.5 rounded-full bg-amber-600';
+    }
+
+    autoSweepBtn.addEventListener('click', () => {
+      if (sweepTimer) { stopAutoSweep(); return; }
+      pharmaFlipped = null;
+      minidatadogFlipped = null;
+      sweepLabel.textContent = 'Sweeping...';
+      sweepDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping';
+      sweepTimer = setInterval(() => {
+        let next = currentYear + sweepDirection;
+        if (next >= MAX_YEAR) { next = MAX_YEAR; sweepDirection = -1; }
+        else if (next <= MIN_YEAR) { next = MIN_YEAR; sweepDirection = 1; }
+        setEraYear(next, false);
+      }, 45);
+    });
+
+    // =========================================================
+    // 9. MINIDATADOG GALVANOMETER & SPARKLINE INTERACTIONS
+    // =========================================================
+    function pulseGalvanometer() {
+      playRatchetTick(580);
+      const ms = (17 + Math.random() * 14).toFixed(1);
+      const deg = -38 + Math.random() * 76;
+      document.getElementById('galvo-needle').style.transform = `rotate(${deg.toFixed(1)}deg)`;
+      document.getElementById('galvo-readout').textContent = `PULSE: ${ms} ms · CIRCUIT CLOSED`;
+    }
+
+    function refreshSparkline() {
+      playRatchetTick(740);
+      const xs = [4, 36, 68, 100, 132, 164, 196, 228, 256];
+      const pts = xs.map(x => `${x},${Math.floor(8 + Math.random() * 26)}`).join(' ');
+      document.getElementById('sparkline-poly').setAttribute('points', pts);
+      showToast('Telemetry sparkline refreshed');
+    }
+
+    // =========================================================
+    // 10. LIVE FREE DISPATCH STATION & SANDOOK ENVELOPE (FORMSUBMIT + MAILTO)
+    // =========================================================
+    const senderNameEl = document.getElementById('sender-name');
+    const senderEmailEl = document.getElementById('sender-email');
+    const dispSubjectEl = document.getElementById('disp-subject');
+    const senderMsgEl = document.getElementById('sender-msg');
+
+    function updateDispatchPreviews() {
+      const sender = senderNameEl.value.trim() || 'VISITOR';
+      const email = senderEmailEl.value.trim() || 'visitor@company.com';
+      const subject = dispSubjectEl.value.trim() || 'Portfolio Inquiry via Courtyard Threshold';
+      const body = senderMsgEl.value.trim() || 'Interested in connecting regarding Software Engineering and AI opportunities.';
+
+      document.getElementById('tg-preview-from').textContent = `FROM: ${sender.toUpperCase()} (${email.toUpperCase()})`;
+      document.getElementById('tg-preview-text').textContent = `${subject.toUpperCase()} STOP. ${body.toUpperCase()} STOP.`;
+
+      const payload = {
+        _subject: subject,
+        name: sender,
+        email: email,
+        message: body,
+        era_timestamp: `${currentYear}-CE`
+      };
+      document.getElementById('json-webhook-pre').textContent = JSON.stringify(payload, null, 2);
+    }
+
+    [senderNameEl, senderEmailEl, dispSubjectEl, senderMsgEl].forEach(el => el.addEventListener('input', updateDispatchPreviews));
+    updateDispatchPreviews();
+
+    async function sendFreeDispatch(payload, statusEl, formEl, onReset) {
+      statusEl.textContent = 'Transmitting dispatch...';
+      try {
+        const res = await fetch('https://formsubmit.co/ajax/shirshankit@gmail.com', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        const ok = res.ok && (data.success === true || data.success === 'true');
+        if (!ok) throw new Error(data.message || 'Dispatch failed');
+        statusEl.textContent = '200 OK — Dispatch delivered to Shirshankit.';
+        showToast('200 OK — Dispatch delivered!');
+        formEl.reset();
+        if (onReset) onReset();
+      } catch (err) {
+        statusEl.textContent = 'Network fallback — opening local mail client...';
+        window.location.href = `mailto:shirshankit@gmail.com?subject=${encodeURIComponent(payload._subject)}&body=${encodeURIComponent(`From: ${payload.name} (${payload.email})\n\n${payload.message}`)}`;
+      }
+    }
+
+    async function handleDispatchSubmit(event) {
+      event.preventDefault();
+      const statusEl = document.getElementById('dispatch-status');
+      const subject = dispSubjectEl.value.trim() || 'Portfolio Inquiry via Courtyard Threshold';
+      const payload = {
+        _subject: subject,
+        name: senderNameEl.value.trim(),
+        email: senderEmailEl.value.trim(),
+        message: senderMsgEl.value.trim()
+      };
+      await sendFreeDispatch(payload, statusEl, event.target, updateDispatchPreviews);
+    }
+
+    document.getElementById('dispatch-form').addEventListener('submit', handleDispatchSubmit);
+
+    document.getElementById('sandook-dispatch-form').addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const payload = {
+        _subject: 'Sandook Dispatch — Courtyard Threshold Portfolio',
+        name: document.getElementById('sd-name').value.trim(),
+        email: document.getElementById('sd-email').value.trim(),
+        message: document.getElementById('sd-msg').value.trim()
+      };
+      await sendFreeDispatch(payload, document.getElementById('sd-status'), event.target);
+    });
+
+    document.getElementById('send-email-btn').addEventListener('click', () => {
+      const sender = senderNameEl.value.trim() || 'Portfolio Visitor';
+      const subject = encodeURIComponent(dispSubjectEl.value.trim() || 'Portfolio Dispatch for Shirshankit');
+      const body = encodeURIComponent(`From: ${sender}\n\n${senderMsgEl.value.trim() || 'Hello Shirshankit, I would like to connect!'}`);
+      showToast('Opening email client...');
+      window.location.href = `mailto:shirshankit@gmail.com?subject=${subject}&body=${body}`;
+    });
+
+    document.getElementById('copy-dispatch-btn').addEventListener('click', () => {
+      const text = currentYear >= 1998
+        ? document.getElementById('json-webhook-pre').textContent
+        : document.getElementById('tg-preview-text').textContent;
+      copyText(text, 'Dispatch message copied to clipboard!');
+    });
+
+    // =========================================================
+    // 11. LIVE GITHUB METADATA & TELEMETRY CACHING
+    // =========================================================
+    async function hydrateLiveTelemetry() {
+      const cacheKey = 'shirshankit_gh_cache_v1';
+      const cached = sessionStorage.getItem(cacheKey);
+      if (cached) return JSON.parse(cached);
+
+      const pingStart = performance.now();
+      const ghRes = await fetch('https://api.github.com/users/shirshankit/repos?per_page=100');
+      const repos = ghRes.ok ? await ghRes.json() : [];
+      const stats = {
+        publicRepos: Array.isArray(repos) ? repos.length : 0,
+        totalStars: Array.isArray(repos) ? repos.reduce((sum, r) => sum + (r.stargazers_count || 0), 0) : 0,
+        latencyMs: Math.round(performance.now() - pingStart)
+      };
+      sessionStorage.setItem(cacheKey, JSON.stringify(stats));
+      return stats;
+    }
+
+    // =========================================================
+    // 12. QUICK DOSSIER (HR VIEW) & ?dossier=1 FAST-TRACK
+    // =========================================================
+    document.getElementById('open-hr-btn').addEventListener('click', () => {
+      playRatchetTick(620);
+      hrModal.classList.remove('hidden');
+    });
+    document.getElementById('close-hr-btn').addEventListener('click', () => {
+      playRatchetTick(480);
+      hrModal.classList.add('hidden');
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') {
+        closeAllFlatModals();
+        hrModal.classList.add('hidden');
+      }
+    });
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('translate-y-20', 'opacity-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('translate-y-20', 'opacity-0'), 2400);
+    }
+
+    async function copyText(text, message) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          showToast(message || 'Copied to clipboard!');
+          return;
+        }
+      } catch (e) {}
+
+      const el = document.createElement('textarea');
+      el.value = text;
+      el.setAttribute('readonly', '');
+      el.style.position = 'absolute';
+      el.style.left = '-9999px';
+      document.body.appendChild(el);
+      el.select();
+      try {
+        document.execCommand('copy');
+        showToast(message || 'Copied to clipboard!');
+      } catch (e) {
+        showToast('Copy failed');
+      }
+      document.body.removeChild(el);
+    }
+
+    // =========================================================
+    // 13. AMBIENT COURTYARD DUST MOTES CANVAS
+    // =========================================================
+    function initCourtyardDust() {
+      const canvas = document.getElementById('dust-canvas');
+      const ctx = canvas.getContext('2d');
+      let motes = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        motes = Array.from({ length: 34 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 1.6 + 0.6,
+          vx: (Math.random() - 0.35) * 0.22,
+          vy: (Math.random() - 0.5) * 0.18,
+          a: Math.random() * 0.35 + 0.12
+        }));
+      }
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const m of motes) {
+          m.x += m.vx;
+          m.y += m.vy;
+          if (m.x > canvas.width) m.x = 0;
+          if (m.x < 0) m.x = canvas.width;
+          if (m.y > canvas.height) m.y = 0;
+          if (m.y < 0) m.y = canvas.height;
+
+          ctx.beginPath();
+          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+          ctx.fillStyle = currentYear >= 1998
+            ? `rgba(125, 211, 252, ${m.a * 0.75})`
+            : `rgba(214, 162, 74, ${m.a})`;
+          ctx.fill();
+        }
+        requestAnimationFrame(animate);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      animate();
+    }
+
+    window.addEventListener('DOMContentLoaded', async () => {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('dossier') === '1') {
+        document.getElementById('courtyard-gate-overlay')?.classList.add('gate-opened');
+        document.getElementById('hr-dossier-modal')?.classList.remove('hidden');
+      }
+
+      setEraYear(1968, false);
+      initCourtyardDust();
+
+      try {
+        const stats = await hydrateLiveTelemetry();
+        document.getElementById('gh-repos').textContent = stats.publicRepos;
+        document.getElementById('gh-stars').textContent = stats.totalStars;
+        document.getElementById('gh-latency').textContent = `${stats.latencyMs}ms`;
+      } catch {
+        document.getElementById('gh-repos').textContent = 'Offline';
+        document.getElementById('gh-stars').textContent = '—';
+        document.getElementById('gh-latency').textContent = 'Off';
+      }
+    });
+  </script>
+</body>
+</html>
